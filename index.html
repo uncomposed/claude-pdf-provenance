@@ -95,6 +95,9 @@ const isEdited=x=>x.source!=='claude'&&x.source!=='chat1'&&/Claude/.test(x.note)
 function panelHTML(x){
   const s=SRC[x.source], L=D.locs[x.n];
   let h=`<button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
+  if(L.later) L.later.changes.forEach((c,i)=>{
+    h+=`<span class="fable">Changed after the editing session: ${esc(c.what)}. Claude Opus 5.5 made the change in the formatting session (Appendix K).</span><a class="jump" href="#later/${x.n}/${i}/ask">The author's request (message ${c.ask.msg}) →</a> <a class="jump" href="#later/${x.n}/${i}/did">Claude's change (message ${c.did.msg}) →</a><br>`;
+  });
   if(L.fable){
     const F=L.fable, m=k=>`message ${F[k].msg}, ${F[k].when} UTC`;
     h+=`<span class="fable">Fable ${esc(F.how)}, in ${m('wrote')} of the editing session.${F.draft?` The final wording went into the draft in ${m('draft')}.`:''}${F.in_draft?'':' The transcript shows the chat, not the text of the drafts.'}</span><br>`;
@@ -157,11 +160,13 @@ function markText(block,text){
   else { try{const m=document.createElement('mark'); m.className='src'; r.surroundContents(m);}catch(_){} }
   return true;
 }
-function showFile(p,n,key){
-  const x=n?P.find(q=>q.n==n):null, L=x?(key==='in_draft'?D.locs[x.n].fable.in_draft:D.locs[x.n]):null, M=key&&key!=='in_draft'?L.fable[key]:null;
+function showFile(p,n,key,ci){
+  const x=n?P.find(q=>q.n==n):null, L=x?(key==='in_draft'?D.locs[x.n].fable.in_draft:D.locs[x.n]):null, M=(key==='ask'||key==='did')?L.later.changes[ci][key]:(key&&key!=='in_draft'?L.fable[key]:null);
   pressNav('files');
   let what='';
-  if(M) what={prompt:` This is the author's message just before Fable wrote it.`,wrote:` This is the message in which Fable wrote it.`,draft_prompt:` This is the author's message just before Fable put the final wording into the draft.`}[key]||'';
+  if(key==='ask') what=` This is the author's request for the change: ${esc(L.later.changes[ci].what)}.`;
+  else if(key==='did') what=` This is Claude's message that made the change: ${esc(L.later.changes[ci].what)}.`;
+  else if(M) what={prompt:` This is the author's message just before Fable wrote it.`,wrote:` This is the message in which Fable wrote it.`,draft_prompt:` This is the author's message just before Fable put the final wording into the draft.`}[key]||'';
   else if(key==='in_draft') what=/Corrections/.test(D.final[p].slice(0,D.final[p].split('\n').slice(0,L.line).join('\n').length))?` This is Fable's correction to draft 4, in message 33.`:` This is where Fable first wrote it into a draft.`;
   else if(L&&L.score<1) what=' The highlighted passage is the nearest match, not word for word.';
   let h=n?`<div class="back"><a href="#essay/${n}">← Back to sentence ${n} in the essay</a><br><span class="note" style="margin:0">Sentence ${n}: “${esc(x.text)}”${what}</span></div>`
@@ -229,6 +234,7 @@ function route(){
   if((m=h.match(/^src\/(\d+)$/))) return showFile(D.locs[m[1]].file,m[1]);
   if((m=h.match(/^msg\/(\d+)\/(prompt|wrote|draft_prompt)$/))&&D.locs[m[1]].fable) return showFile(D.locs[m[1]].fable.file,m[1],m[2]);
   if((m=h.match(/^draft\/(\d+)$/))&&D.locs[m[1]].fable&&D.locs[m[1]].fable.in_draft) return showFile(D.locs[m[1]].fable.in_draft.file,m[1],'in_draft');
+  if((m=h.match(/^later\/(\d+)\/(\d+)\/(ask|did)$/))&&D.locs[m[1]].later) return showFile(D.locs[m[1]].later.file,m[1],m[3],+m[2]);
   if(h.startsWith('file/')) return showFile(h.slice(5),null);
   if((m=h.match(/^essay\/(\d+)$/))){ pressNav('essay'); document.getElementById('main').innerHTML=essayView(); return select(m[1],true); }
   const v=views[h]?h:'essay'; pressNav(v);

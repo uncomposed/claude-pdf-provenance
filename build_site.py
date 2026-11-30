@@ -14,6 +14,7 @@ MARGINS = ['spoken-margins/F1-margins-on-draft-1.md', 'spoken-margins/F2-margins
            'spoken-margins/F3-margins-on-draft-3.md', 'spoken-margins/F4-margins-on-draft-4.md']
 EDIT = 'E-fable-the-editing-session.md'
 DRAFTS = 'G-fable-drafts-3-and-4.md'
+LATER_FILE = 'K-opus-the-formatting-session.md'
 # Files to search for each source, in order. The first word-for-word match wins.
 SOURCE_FILES = {
     'notebook': ['D-notebook-draft.md'],
@@ -97,6 +98,21 @@ FABLE = {
     58: {'wrote': 23, 'how': 'proposed it in the chat', 'draft': 25},
 }
 
+# Changes to the essay after the editing session, all made in the formatting session (Appendix K).
+# "ask" is the author's message asking for the change; "did" is Claude's message that made it.
+COMMA = {'what': 'the serial comma was added, after the author added one himself in the LessWrong draft', 'ask': 30, 'did': 31}
+LATER = {
+    4: [{'what': 'the full stop became a colon, joining the next sentence to it', 'ask': 55, 'did': 58}],
+    5: [{'what': "joined to the sentence before it with a colon, and the second 'for' dropped", 'ask': 55, 'did': 58}],
+    20: [COMMA, {'what': "'ever more difficult to navigate' was hyphenated", 'ask': 59, 'did': 60}],
+    33: [COMMA],
+    36: [COMMA, {'what': "'red team' became 'red-team'", 'ask': 59, 'did': 60}],
+    38: [COMMA],
+    40: [{'what': "'They' became 'It', to agree with 'the USA'", 'ask': 59, 'did': 60}],
+    47: [{'what': 'the author added the serial comma himself in the LessWrong draft, and Claude copied it here', 'ask': 30, 'did': 31}],
+    48: [{'what': 'made a section header, without its full stop', 'ask': 67, 'did': 68}],
+}
+
 def message_lines(text):
     """Message number -> (line of its heading, speaker, time) in a transcript."""
     out = {}
@@ -163,6 +179,17 @@ for n, f in FABLE.items():
     else:
         print('not word for word in', DRAFTS, ':', n, score)
     locs[n]['fable'] = entry
+
+KL = message_lines(final[LATER_FILE])
+for n, changes in LATER.items():
+    out = []
+    for c in changes:
+        def kmsg(k):
+            line, who, when = KL[k]
+            return {'msg': k, 'line': line, 'who': who, 'when': when}
+        out.append({'what': c['what'], 'ask': kmsg(c['ask']), 'did': kmsg(c['did'])})
+        assert KL[c['ask']][1] == 'Author' and KL[c['did']][1] == 'Claude', (n, c)
+    locs[n]['later'] = {'file': LATER_FILE, 'changes': out}
 
 json.dump({'commits': commits, 'final': final, 'locs': locs},
           open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8'))
