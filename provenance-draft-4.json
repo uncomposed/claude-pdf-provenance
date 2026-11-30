@@ -41,7 +41,7 @@
    "paragraph": 2,
    "text": "a report from a hedge fund known for its compelling premises and playing double or nothing.[1]",
    "source": "notebook",
-   "note": "Claude replaced the notebook's 'and doubled money, into nothing' with 'and for playing double or nothing', a phrase from the author's spoken margin on draft 1. After the editing session the author joined it to the previous sentence with a colon and dropped the second 'for'"
+   "note": "Claude replaced the notebook's 'and doubled money, into nothing' with 'and for playing double or nothing', a phrase from the author's spoken margin on draft 1. After the editing session the author asked for it to be joined to the previous sentence with a colon and for the second 'for' to be dropped, and Claude Opus 5.5 made the change (Appendix K)"
   },
   {
    "n": 6,
