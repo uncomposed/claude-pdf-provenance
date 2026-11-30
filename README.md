@@ -1,4 +1,4 @@
-# Sources for "Claude helps them target but won't find you a PDF"
+# Sources for "Claude Picks Targets for Them but Won't Help You Find a PDF"
 
 This repository holds the primary sources behind the essay [LINK TO THE POST]: the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the published text, and the author's spoken reactions to each draft.
 
