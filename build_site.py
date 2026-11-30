@@ -81,6 +81,30 @@ def locate(sentence, files, final):
                     best = (f, start, round(r, 2), plain(w))
     return best
 
+# Where Claude Fable 5.2 first wrote each of its own sentences in the editing session (Appendix E).
+# Checked against the full conversation record, which includes the text Fable wrote into each
+# draft through its document tool. That draft text is not in the transcript, which shows only
+# the chat. "wrote" is the message that first wrote it; "draft" the message that put the final
+# wording into a draft, when that was a later message.
+FABLE = {
+    15: {'wrote': 21, 'how': 'wrote it straight into draft 3'},
+    30: {'wrote': 23, 'how': 'proposed it in the chat', 'draft': 25},
+    31: {'wrote': 23, 'how': 'proposed it in the chat, as "that\'s going away"', 'draft': 25},
+    46: {'wrote': 21, 'how': "wrote it straight into draft 3, condensing the author's spoken margin on draft 1"},
+    49: {'wrote': 25, 'how': 'wrote it into draft 4, as "I got my PDF anyway, and ChatGPT handed over four links the moment I asked"', 'draft': 33},
+    50: {'wrote': 31, 'how': "proposed it in the chat after the author's second screenshot", 'draft': 33},
+    58: {'wrote': 23, 'how': 'proposed it in the chat', 'draft': 25},
+}
+
+def message_lines(text):
+    """Message number -> (line of its heading, speaker, time) in a transcript."""
+    out = {}
+    for i, line in enumerate(text.splitlines()):
+        m = re.match(r'## (Author|Claude) \(message (\d+), [\d-]+ (\d\d:\d\d) UTC\)', line)
+        if m:
+            out[int(m.group(2))] = (i, m.group(1), m.group(3))
+    return out
+
 commits = []
 for h in g('rev-list', '--reverse', 'HEAD').split():
     subject = g('log', '-1', '--format=%s', h).strip()
@@ -115,6 +139,20 @@ for x in prov['sentences']:
     locs[x['n']] = {'file': f, 'line': line, 'score': score, 'hit': hit}
     if score < 0.75:
         weak.append((x['n'], x['source'], score, x['text'][:60]))
+
+ML = message_lines(final[EDIT])
+for n, f in FABLE.items():
+    def msg(k):
+        line, who, when = ML[k]
+        return {'msg': k, 'line': line, 'who': who, 'when': when}
+    w = f['wrote']
+    prompt = max(k for k, v in ML.items() if k < w and v[1] == 'Author')
+    entry = {'file': EDIT, 'how': f['how'], 'wrote': msg(w), 'prompt': msg(prompt)}
+    if 'draft' in f:
+        d = f['draft']
+        entry['draft'] = msg(d)
+        entry['draft_prompt'] = msg(max(k for k, v in ML.items() if k < d and v[1] == 'Author'))
+    locs[n]['fable'] = entry
 
 json.dump({'commits': commits, 'final': final, 'locs': locs},
           open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8'))

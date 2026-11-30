@@ -58,7 +58,10 @@ h3{font:600 17px system-ui,sans-serif;margin:24px 0 8px}
 .essay sup{font:12px system-ui;color:var(--muted)}
 .fn{font-size:15px;line-height:1.5}
 .toggle{font:15px system-ui,sans-serif;margin:0 0 16px;display:flex;gap:8px;align-items:center}
-.back{position:sticky;top:92px;z-index:4;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:10px 14px;font:15px/1.5 system-ui,sans-serif;margin:0 0 18px}
+.back{position:sticky;top:calc(var(--hdr,92px) + 8px);z-index:4;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:10px 14px;font:15px/1.5 system-ui,sans-serif;margin:0 0 18px}
+.hit-msg{background:rgba(240,228,66,.08);box-shadow:-12px 0 0 rgba(240,228,66,.08),-18px 0 0 var(--hl)}
+.fable{display:block;margin:4px 0 2px}
+.panel .jump{margin-right:6px}
 .hit-block{outline:4px solid var(--hl);outline-offset:6px;border-radius:2px}
 ::highlight(src){background-color:#F0E442;color:#000}
 mark.src{background:#F0E442;color:#000}
@@ -92,6 +95,13 @@ const isEdited=x=>x.source!=='claude'&&x.source!=='chat1'&&/Claude/.test(x.note)
 function panelHTML(x){
   const s=SRC[x.source], L=D.locs[x.n];
   let h=`<button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
+  if(L.fable){
+    const F=L.fable, m=k=>`message ${F[k].msg}, ${F[k].when} UTC`;
+    h+=`<span class="fable">Fable ${esc(F.how)}, in ${m('wrote')} of the editing session.${F.draft?` The final wording went into the draft in ${m('draft')}.`:''} The transcript shows the chat, not the text of the drafts.</span><br>`;
+    h+=`<a class="jump" href="#msg/${x.n}/prompt">The author's prompt just before (message ${F.prompt.msg}) →</a> <a class="jump" href="#msg/${x.n}/wrote">Fable's reply (message ${F.wrote.msg}) →</a>`;
+    if(F.draft) h+=` <a class="jump" href="#msg/${x.n}/draft_prompt">Prompt before the final wording (message ${F.draft_prompt.msg}) →</a>`;
+    return h;
+  }
   if(L.line===null) h+=`No passage to jump to: this wording does not appear in the transcripts or the spoken margins, only in the essay itself.`;
   else if(L.score===1) h+=`<a class="jump" href="#src/${x.n}">Jump to it in ${esc(L.file)} →</a>`;
   else h+=`<a class="jump" href="#src/${x.n}">Jump to the closest passage in ${esc(L.file)} →</a><br><span class="note">The wording changed later, so this is the nearest match, not word for word.</span>`;
@@ -146,19 +156,35 @@ function markText(block,text){
   else { try{const m=document.createElement('mark'); m.className='src'; r.surroundContents(m);}catch(_){} }
   return true;
 }
-function showFile(p,n){
-  const x=n?P.find(q=>q.n==n):null, L=x?D.locs[x.n]:null;
+function showFile(p,n,key){
+  const x=n?P.find(q=>q.n==n):null, L=x?D.locs[x.n]:null, M=key?L.fable[key]:null;
   pressNav('files');
-  let h=n?`<div class="back"><a href="#essay/${n}">← Back to sentence ${n} in the essay</a><br><span class="note" style="margin:0">Sentence ${n}: “${esc(x.text)}”${L.score<1?' The highlighted passage is the nearest match, not word for word.':''}</span></div>`
+  let what='';
+  if(M) what={prompt:` This is the author's message just before Fable wrote it.`,wrote:` This is the message in which Fable wrote it.`,draft_prompt:` This is the author's message just before Fable put the final wording into the draft.`}[key]||'';
+  else if(L&&L.score<1) what=' The highlighted passage is the nearest match, not word for word.';
+  let h=n?`<div class="back"><a href="#essay/${n}">← Back to sentence ${n} in the essay</a><br><span class="note" style="margin:0">Sentence ${n}: “${esc(x.text)}”${what}</span></div>`
          :`<p><a href="#files">← Files</a></p>`;
-  document.getElementById('main').innerHTML=h+`<div class="md">${fileHTML(p,L?L.line:null)}</div>`;
+  document.getElementById('main').innerHTML=h+`<div class="md">${fileHTML(p,M?M.line:(L?L.line:null))}</div>`;
   if(window.CSS&&CSS.highlights) CSS.highlights.clear();
   const a=document.getElementById('hit');
-  if(a){
-    const block=a.closest('p,li,blockquote,td,th,h1,h2,h3,h4,pre')||a.parentElement;
-    block.classList.add('hit-block'); if(L.hit) markText(block,L.hit);
+  if(!a) return scrollTo(0,0);
+  const block=a.closest('p,li,blockquote,td,th,h1,h2,h3,h4,pre')||a.parentElement;
+  if(M){
+    // highlight the whole message: its heading and everything up to the next heading
+    let el=block; const group=[];
+    do{ group.push(el); el=el.nextElementSibling; } while(el&&!/^H[12]$/.test(el.tagName));
+    group.forEach(g=>g.classList.add('hit-msg'));
+    group[0].classList.add('hit-msg-first'); group[group.length-1].classList.add('hit-msg-last');
+    if(key==='wrote'){
+      const s=x.text.replace(/\[\d+\]/g,'').replace(/^"|"$/g,'').trim();
+      const tries=[L.hit,s,s.replace(/\.$/,''),s.slice(-40),s.slice(0,30),s.slice(0,17)].filter(Boolean);
+      outer: for(const c of tries) for(const g of group) if(markText(g,c)) break outer;
+    }
+    const bk=document.querySelector('.back'); scrollTo(0, block.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+(bk?bk.offsetHeight:0)+24));
+  } else {
+    block.classList.add('hit-block'); if(L&&L.hit) markText(block,L.hit);
     block.scrollIntoView({block:'center'});
-  } else scrollTo(0,0);
+  }
 }
 
 const views={
@@ -192,11 +218,14 @@ files(){
 },
 readme(){ return '<div class="md">'+md(D.final['README.md'])+'</div>'; }
 };
+function setHdr(){document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px');}
+setHdr(); addEventListener('resize',setHdr);
 function pressNav(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   let m;
   if((m=h.match(/^src\/(\d+)$/))) return showFile(D.locs[m[1]].file,m[1]);
+  if((m=h.match(/^msg\/(\d+)\/(prompt|wrote|draft_prompt)$/))&&D.locs[m[1]].fable) return showFile(D.locs[m[1]].fable.file,m[1],m[2]);
   if(h.startsWith('file/')) return showFile(h.slice(5),null);
   if((m=h.match(/^essay\/(\d+)$/))){ pressNav('essay'); document.getElementById('main').innerHTML=essayView(); return select(m[1],true); }
   const v=views[h]?h:'essay'; pressNav(v);
