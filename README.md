@@ -29,6 +29,7 @@ All times are UTC. The author was on US Eastern time, five hours behind.
 | 30 Nov, 05:26 to 06:14 | The author contests the refusal with Claude Opus 5.5, which writes an essay of its own. | `B-opus-the-contention.md`, `C-ai-written-essay.md` |
 | 30 Nov, morning | The author writes his version by hand. | `D-notebook-draft.md`, `scans/` |
 | 30 Nov, 14:58 to 17:39 | Claude Fable 5.2 transcribes the notebook and edits it through four drafts. After each draft the author listens and records his reactions. | `E-fable-the-editing-session.md`, `spoken-margins/` |
+| 30 Nov, 16:44 to 17:39 | The text of drafts 3 and 4 as Claude Fable 5.2 wrote them, rebuilt from its document-tool calls. | `G-fable-drafts-3-and-4.md` |
 | 30 Nov, about 17:28 | ChatGPT is given the exact first message the author gave Claude. | `H2-chatgpt-reply-same-wording-30-nov.png` |
 | 30 Nov | Draft 4 with footnotes, and the source of each sentence. | `essay-draft-4.md`, `provenance-draft-4.json` |
 
@@ -59,7 +60,7 @@ Not redacted, by the author's choice: his insults to Claude, his profanity, the 
 ## What is not here
 
 - **The letter itself.** It is confidential and copyrighted.
-- **Drafts 1 to 3** as Claude wrote them. They were Claude documents and have not been exported. The author's reactions to each are in `spoken-margins/`.
+- **Drafts 1 and 2** as separate files. Their text is inside the author's spoken margins on them (`spoken-margins/F1` and `F2`), which he recorded while listening to each draft. Drafts 3 and 4 are in `G-fable-drafts-3-and-4.md`.
 - **Two other chats** from 30 November, 03:18 to 05:16 UTC, about the author's Claude settings and memory. He started them partly because of this refusal, but they are mostly about his personal configuration.
 
 ## AI involvement in this repository

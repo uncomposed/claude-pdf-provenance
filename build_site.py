@@ -13,6 +13,7 @@ g = lambda *a: subprocess.run(['git', '-C', ROOT, *a], check=True, capture_outpu
 MARGINS = ['spoken-margins/F1-margins-on-draft-1.md', 'spoken-margins/F2-margins-on-draft-2.md',
            'spoken-margins/F3-margins-on-draft-3.md', 'spoken-margins/F4-margins-on-draft-4.md']
 EDIT = 'E-fable-the-editing-session.md'
+DRAFTS = 'G-fable-drafts-3-and-4.md'
 # Files to search for each source, in order. The first word-for-word match wins.
 SOURCE_FILES = {
     'notebook': ['D-notebook-draft.md'],
@@ -84,7 +85,7 @@ def locate(sentence, files, final):
 # Where Claude Fable 5.2 first wrote each of its own sentences in the editing session (Appendix E).
 # Checked against the full conversation record, which includes the text Fable wrote into each
 # draft through its document tool. That draft text is not in the transcript, which shows only
-# the chat. "wrote" is the message that first wrote it; "draft" the message that put the final
+# the chat; drafts 3 and 4 are in Appendix G. "wrote" is the message that first wrote it; "draft" the message that put the final
 # wording into a draft, when that was a later message.
 FABLE = {
     15: {'wrote': 21, 'how': 'wrote it straight into draft 3'},
@@ -141,6 +142,7 @@ for x in prov['sentences']:
         weak.append((x['n'], x['source'], score, x['text'][:60]))
 
 ML = message_lines(final[EDIT])
+prov_text = {x['n']: x['text'] for x in prov['sentences']}
 for n, f in FABLE.items():
     def msg(k):
         line, who, when = ML[k]
@@ -152,6 +154,14 @@ for n, f in FABLE.items():
         d = f['draft']
         entry['draft'] = msg(d)
         entry['draft_prompt'] = msg(max(k for k, v in ML.items() if k < d and v[1] == 'Author'))
+    f2, line, score, hit = locate(prov_text[n], [DRAFTS], final)
+    s = re.sub(r'\[\d+\]', '', prov_text[n]).strip()
+    if score == 1.0:
+        hit = s if s in hit else re.split(r'(?<=[.!?\]])\s+', hit)[0]
+    if score == 1.0:
+        entry['in_draft'] = {'file': DRAFTS, 'line': line, 'hit': hit}
+    else:
+        print('not word for word in', DRAFTS, ':', n, score)
     locs[n]['fable'] = entry
 
 json.dump({'commits': commits, 'final': final, 'locs': locs},
