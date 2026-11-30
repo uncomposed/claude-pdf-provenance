@@ -1,6 +1,6 @@
 # Sources for "Claude Picks Targets for Them but Won't Help You Find a PDF"
 
-This repository holds the primary sources behind the essay [LINK TO THE POST]: the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the published text, and the author's spoken reactions to each draft.
+This repository holds the primary sources behind the essay ["Claude Picks Targets for Them but Won't Help You Find a PDF"](https://www.lesswrong.com/posts/NsL7smJNpvMCc9r8v/claude-picks-targets-for-them-but-won-t-help-you-find-a-pdf) on LessWrong: the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the published text, and the author's spoken reactions to each draft.
 
 ## How to read it
 
