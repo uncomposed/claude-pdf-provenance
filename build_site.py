@@ -1,0 +1,123 @@
+"""Build data.json for the GitHub Pages viewer (index.html).
+
+It reads the git history and the current files, and finds where each essay
+sentence comes from in its source file, so the viewer can jump straight there.
+
+Usage, from the repository root:  python3 -I build_site.py
+"""
+import difflib, json, os, re, subprocess
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+g = lambda *a: subprocess.run(['git', '-C', ROOT, *a], check=True, capture_output=True, text=True).stdout
+
+MARGINS = ['spoken-margins/F1-margins-on-draft-1.md', 'spoken-margins/F2-margins-on-draft-2.md',
+           'spoken-margins/F3-margins-on-draft-3.md', 'spoken-margins/F4-margins-on-draft-4.md']
+EDIT = 'E-fable-the-editing-session.md'
+# Files to search for each source, in order. The first word-for-word match wins.
+SOURCE_FILES = {
+    'notebook': ['D-notebook-draft.md'],
+    'spoken': MARGINS + [EDIT],
+    'chat2': ['B-opus-the-contention.md'],
+    'claude': MARGINS + [EDIT],
+    'chat1': ['A-sonnet-the-refusal.md'],
+}
+
+def norm(s):
+    return ' '.join(re.findall(r"[a-z0-9']+", s.lower().replace('\u2019', "'")))
+
+def blocks(text):
+    """Paragraphs as (first line number, raw text), since some files wrap lines."""
+    out, start, buf = [], None, []
+    for i, line in enumerate(text.splitlines() + ['']):
+        if buf and re.match(r'\s*(?:[-*+]|\d+\.|#+|>|\|)\s', line):
+            out.append((start, ' '.join(buf)))   # a list item, heading or quote starts its own block
+            start, buf = None, []
+        if line.strip():
+            if start is None:
+                start = i
+            buf.append(line.strip())
+        elif buf:
+            out.append((start, ' '.join(buf)))
+            start, buf = None, []
+    return out
+
+def coverage(s, w):
+    """Share of s found, in order, in w, counting runs of 5 or more characters."""
+    m = difflib.SequenceMatcher(None, s, w, autojunk=False)
+    return sum(b.size for b in m.get_matching_blocks() if b.size >= 5) / max(1, len(s))
+
+def windows(raw):
+    """Runs of one to three consecutive sentences from a paragraph, shortest first."""
+    sents = re.split(r'(?<=[.!?"])\s+', raw)
+    for size in (1, 2, 3):
+        for k in range(len(sents) - size + 1):
+            yield ' '.join(sents[k:k + size])
+
+def plain(raw):
+    raw = re.sub(r'^\s*(?:[-+]|\d+\.)\s+', '', raw)
+    return re.sub(r'[*_`>]', '', raw).strip()
+
+def locate(sentence, files, final):
+    """Where the sentence first appears word for word, else the closest one to three sentences.
+    Returns file, first line of the paragraph, score (1.0 = word for word), and the matched text."""
+    s = norm(re.sub(r'\[\d+\]', '', sentence))
+    for f in files:
+        for start, raw in blocks(final[f]):
+            if s in norm(raw):
+                hit = next((w for w in windows(raw) if s in norm(w)), raw)
+                return f, start, 1.0, plain(hit)
+    best = (files[0], None, 0.0, '')
+    words = set(s.split())
+    for f in files:
+        for start, raw in blocks(final[f]):
+            if len(words & set(norm(raw).split())) < max(2, len(words) // 3):
+                continue
+            for w in windows(raw):
+                nw = norm(w)
+                r = difflib.SequenceMatcher(None, s, nw, autojunk=False).ratio()
+                if len(nw) > 1.5 * len(s):   # a long spoken sentence that contains it
+                    r = max(r, 0.9 * coverage(s, nw))
+                if r > best[2] + 0.02:
+                    best = (f, start, round(r, 2), plain(w))
+    return best
+
+commits = []
+for h in g('rev-list', '--reverse', 'HEAD').split():
+    subject = g('log', '-1', '--format=%s', h).strip()
+    body = g('log', '-1', '--format=%b', h).strip()
+    body = '\n'.join(l for l in body.splitlines() if not l.startswith('Co-Authored-By'))
+    files = []
+    for line in g('show', '--name-status', '--format=', h).splitlines():
+        status, path = line.split('\t', 1)
+        entry = {'path': path, 'status': status}
+        if path.lower().endswith(('.md', '.json')) and path != 'data.json':
+            parent = g('rev-list', '--parents', '-n1', h).split()[1:]
+            if status == 'A' or not parent:
+                entry['added'] = g('show', f'{h}:{path}')
+            elif status != 'D':
+                diff = g('diff', '--unified=0', parent[0], h, '--', path)
+                entry['added'] = '\n'.join(l[1:] for l in diff.splitlines()
+                                           if l.startswith('+') and not l.startswith('+++'))
+        files.append(entry)
+    commits.append({'hash': h[:7], 'subject': subject, 'body': body, 'files': files})
+
+final = {}
+for path in g('ls-files').splitlines():
+    if path.endswith(('.md', '.json')) and path != 'data.json':
+        final[path] = open(os.path.join(ROOT, path), encoding='utf-8').read()
+
+prov = json.loads(final['provenance-draft-4.json'])
+locs, weak = {}, []
+for x in prov['sentences']:
+    f, line, score, hit = locate(x['text'], SOURCE_FILES[x['source']], final)
+    if score < 0.6:
+        line, hit = None, ''
+    locs[x['n']] = {'file': f, 'line': line, 'score': score, 'hit': hit}
+    if score < 0.75:
+        weak.append((x['n'], x['source'], score, x['text'][:60]))
+
+json.dump({'commits': commits, 'final': final, 'locs': locs},
+          open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8'))
+print(len(commits), 'commits,', len(final), 'text files,', len(locs), 'sentences located')
+for w in weak:
+    print('weak match:', w)

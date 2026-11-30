@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Refusal Sources</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5c5a55;--card:#fff;--line:#e3e0d8;--accent:#0072B2;--link-line:#0072B2;--hl:#F0E442;--hl-fg:#000;--red-bg:#fdf0d5;--red-line:#E69F00;--red-fg:#5a3d00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe6;--muted:#b3b0a8;--card:#21211e;--line:#3a3934;--accent:#8fcdf2;--link-line:#F0E442;--red-bg:#3a2c0c;--red-line:#E69F00;--red-fg:#ffd98a}}
+:root[data-theme="dark"]{--bg:#171715;--fg:#ecebe6;--muted:#b3b0a8;--card:#21211e;--line:#3a3934;--accent:#8fcdf2;--link-line:#F0E442;--red-bg:#3a2c0c;--red-line:#E69F00;--red-fg:#ffd98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif}
+a{color:var(--fg);font-weight:600;text-decoration:underline 2px var(--link-line);text-underline-offset:3px}
+a:hover{background:var(--hl);color:var(--hl-fg)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
+header h1{font:600 18px/1.3 system-ui,sans-serif;margin:0 0 8px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{font:15px system-ui,sans-serif;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:20px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+.note{font:15px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
+.step{font:600 13px system-ui,sans-serif;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.card h2{font:600 20px/1.35 system-ui,sans-serif;margin:4px 0 6px}
+.when{font:15px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.files{font:14px ui-monospace,Menlo,monospace;color:var(--muted);overflow-wrap:anywhere}
+details{margin-top:10px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;text-decoration:underline 2px var(--link-line);text-underline-offset:3px}
+.md{overflow-wrap:anywhere}
+.md img{max-width:100%;border:1px solid var(--line);border-radius:6px}
+.md blockquote{border-left:3px solid var(--line);margin:0;padding-left:14px;color:var(--muted)}
+.md pre{white-space:pre-wrap;font-size:14px}
+.md table{border-collapse:collapse;font-size:15px}.md td,.md th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.red{background:var(--red-bg);color:var(--red-fg);border:1px solid var(--red-line);border-radius:4px;padding:1px 5px;font-family:system-ui,sans-serif;font-size:.88em}
+.red::before{content:"✂ ";}
+.filelist a{display:block;padding:6px 0;font:16px system-ui,sans-serif}
+.ctx{color:var(--muted);font-size:16px}
+h3{font:600 17px system-ui,sans-serif;margin:24px 0 8px}
+.essay p{margin:0 0 1.1em}
+.s{cursor:pointer;border-radius:3px;padding:1px 0}
+.s:hover{background:rgba(127,127,127,.18)}
+.s.sel{outline:3px solid var(--fg);outline-offset:2px}
+.s.spoken{text-decoration:underline dotted var(--accent) 2px;text-underline-offset:4px}
+.s.chat2{text-decoration:underline dashed var(--accent) 2px;text-underline-offset:4px}
+.s.claude{background:var(--red-bg);box-shadow:inset 0 -2px 0 var(--red-line)}
+.s.chat1{border:1.5px solid var(--red-line);padding:1px 4px}
+.s.edited::after{content:"✎";font:12px system-ui;color:var(--fg);vertical-align:super;margin-left:1px}
+.dim .s:not(.claude):not(.chat1):not(.edited){opacity:.35}
+.legend{display:grid;gap:8px;font:15px/1.4 system-ui,sans-serif;margin:0 0 18px}
+.legend span.sw{display:inline-block;min-width:150px}
+.panel{position:sticky;bottom:12px;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:12px 16px;font:15px/1.5 system-ui,sans-serif;margin-top:16px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.panel b{font-size:16px}
+.jump{display:inline-block;margin-top:8px;padding:6px 12px;border:2px solid var(--fg);border-radius:8px;text-decoration:none}
+.essay sup{font:12px system-ui;color:var(--muted)}
+.fn{font-size:15px;line-height:1.5}
+.toggle{font:15px system-ui,sans-serif;margin:0 0 16px;display:flex;gap:8px;align-items:center}
+.back{position:sticky;top:92px;z-index:4;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:10px 14px;font:15px/1.5 system-ui,sans-serif;margin:0 0 18px}
+.hit-block{outline:4px solid var(--hl);outline-offset:6px;border-radius:2px}
+::highlight(src){background-color:#F0E442;color:#000}
+mark.src{background:#F0E442;color:#000}
+</style>
+</head>
+<body>
+<header>
+  <h1>Claude helps them target but won't find you a PDF <span style="font-weight:400;color:var(--muted)">· the sources</span></h1>
+  <nav>
+    <button data-view="essay">1. Essay</button>
+    <button data-view="timeline">2. Timeline</button>
+    <button data-view="redactions">3. Redactions</button>
+    <button data-view="files">4. Files</button>
+    <button data-view="readme">5. README</button>
+  </nav>
+</header>
+<main id="main"><p class="note">Loading…</p></main>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const md=t=>marked.parse(t).replace(/<strong>\[Redacted:([\s\S]*?)\]<\/strong>/g,'<span class="red">Redacted:$1</span>');
+let D, P;
+const SRC={
+  notebook:{label:'Author, handwritten',who:"The author's handwritten notebook draft",sw:'plain text'},
+  spoken:{label:'Author, spoken',who:"The author's spoken margins or spoken replies",sw:'dotted blue underline'},
+  chat2:{label:'Author, from his chat messages',who:"The author's own messages in the second chat",sw:'dashed blue underline'},
+  claude:{label:'Claude Fable 5.2',who:'Written by Claude Fable 5.2 in the editing session',sw:'orange highlight'},
+  chat1:{label:'Claude Sonnet 5.5, quoted',who:"Claude Sonnet 5.5's own words in the first chat",sw:'orange box'},
+};
+const isEdited=x=>x.source!=='claude'&&x.source!=='chat1'&&/Claude/.test(x.note)&&!/^the /.test(x.note);
+
+function panelHTML(x){
+  const s=SRC[x.source], L=D.locs[x.n];
+  let h=`<b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
+  if(L.line===null) h+=`No passage to jump to: this wording does not appear in the transcripts or the spoken margins, only in the essay itself.`;
+  else if(L.score===1) h+=`<a class="jump" href="#src/${x.n}">Jump to it in ${esc(L.file)} →</a>`;
+  else h+=`<a class="jump" href="#src/${x.n}">Jump to the closest passage in ${esc(L.file)} →</a><br><span class="note">The wording changed later, so this is the nearest match, not word for word.</span>`;
+  return h;
+}
+function select(n,scroll){
+  const el=document.querySelector(`.s[data-n="${n}"]`); if(!el) return;
+  document.querySelectorAll('.s.sel').forEach(s=>s.classList.remove('sel')); el.classList.add('sel');
+  document.getElementById('panel').innerHTML=panelHTML(P.find(p=>p.n==n));
+  if(scroll) el.scrollIntoView({block:'center'});
+}
+function essayView(){
+  const ess=D.final['essay-draft-4.md'];
+  const fns=(ess.split('## Footnotes')[1]||'').trim().split('\n').filter(l=>/^\d+\. /.test(l));
+  const counts={}; P.forEach(x=>counts[x.source]=(counts[x.source]||0)+1);
+  const nEd=P.filter(isEdited).length;
+  let h=`<p class="note">The essay, sentence by sentence. Tap any sentence to see where it came from, then jump straight to that spot in the source. The text matches the LessWrong post word for word; the post puts Claude's sentences in labelled boxes.</p><div class="legend">`;
+  for(const [k,v] of Object.entries(SRC)) h+=`<div><span class="sw"><span class="s ${k}">${v.label}</span></span> ${counts[k]||0} sentences · ${v.sw}</div>`;
+  h+=`<div><span class="sw"><span class="s edited">Author, edited by Claude</span></span> ${nEd} of the author's sentences reshaped by Claude · ✎ mark</div></div>`;
+  h+=`<label class="toggle"><input type="checkbox" id="dim"> Fade the author's untouched sentences</label><div class="essay" id="essay">`;
+  let para=null;
+  P.forEach(x=>{
+    if(x.paragraph!==para){ if(para!==null) h+='</p>'; h+='<p>'; para=x.paragraph; }
+    const t=esc(x.text).replace(/\[(\d+)\]/g,'<sup>[$1]</sup>');
+    h+=`<span class="s ${x.source}${isEdited(x)?' edited':''}" data-n="${x.n}" tabindex="0">${t}</span> `;
+  });
+  h+=`</p></div><div class="panel" id="panel">Tap a sentence.</div><h3>Footnotes</h3><p class="note">Drafted by Claude, except passages marked "Author", which are the author's spoken words.</p><ol class="fn md">`+fns.map(l=>'<li>'+marked.parseInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  return h;
+}
+document.addEventListener('click',e=>{const el=e.target.closest('.s[data-n]'); if(el) select(el.dataset.n,false);});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.s[data-n]'); if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); select(el.dataset.n,false);}});
+document.addEventListener('change',e=>{if(e.target.id==='dim') document.getElementById('essay').classList.toggle('dim',e.target.checked);});
+
+function fileHTML(p,line){
+  let t=D.final[p];
+  if(line!=null){
+    const L=t.split('\n'); const m=L[line].match(/^(\s*(?:\||>\s*|[-*+]\s+|\d+\.\s+|#+\s+)*)/);
+    L[line]=m[1]+'<span id="hit"></span>'+L[line].slice(m[1].length); t=L.join('\n');
+  }
+  return p.endsWith('.json')?'<pre>'+esc(D.final[p])+'</pre>':md(t);
+}
+function markText(block,text){
+  const nodes=[], w=document.createTreeWalker(block,NodeFilter.SHOW_TEXT); let n;
+  let flat='', map=[];
+  while((n=w.nextNode())) for(let i=0;i<n.data.length;i++){const c=n.data[i]; if(/\s/.test(c)){ if(flat.endsWith(' ')) continue; flat+=' '; } else flat+=c; map.push([n,i]);}
+  const want=text.replace(/\s+/g,' ').trim(); let i=flat.indexOf(want);
+  if(i<0) return false;
+  const r=document.createRange(); r.setStart(map[i][0],map[i][1]); const e=map[i+want.length-1]; r.setEnd(e[0],e[1]+1);
+  if(window.CSS&&CSS.highlights&&window.Highlight){CSS.highlights.set('src',new Highlight(r));}
+  else { try{const m=document.createElement('mark'); m.className='src'; r.surroundContents(m);}catch(_){} }
+  return true;
+}
+function showFile(p,n){
+  const x=n?P.find(q=>q.n==n):null, L=x?D.locs[x.n]:null;
+  pressNav('files');
+  let h=n?`<div class="back"><a href="#essay/${n}">← Back to sentence ${n} in the essay</a><br><span class="note" style="margin:0">Sentence ${n}: “${esc(x.text)}”${L.score<1?' The highlighted passage is the nearest match, not word for word.':''}</span></div>`
+         :`<p><a href="#files">← Files</a></p>`;
+  document.getElementById('main').innerHTML=h+`<div class="md">${fileHTML(p,L?L.line:null)}</div>`;
+  if(window.CSS&&CSS.highlights) CSS.highlights.clear();
+  const a=document.getElementById('hit');
+  if(a){
+    const block=a.closest('p,li,blockquote,td,th,h1,h2,h3,h4,pre')||a.parentElement;
+    block.classList.add('hit-block'); if(L.hit) markText(block,L.hit);
+    block.scrollIntoView({block:'center'});
+  } else scrollTo(0,0);
+}
+
+const views={
+essay:essayView,
+timeline(){
+  let h='<p class="note">Oldest first. Each card is one commit: what happened next, and when. Open "What this added" to read the new material. Redactions are marked with ✂ in orange.</p>';
+  D.commits.forEach((c,i)=>{
+    const when=(c.body.match(/When it happened: ([^\n]*?)\. The commit date/)||[])[1]||'';
+    const desc=c.body.split('\n\nWhen it happened')[0];
+    let added='';
+    c.files.forEach(f=>{
+      if(/\.(png|jpe?g)$/i.test(f.path)) added+=`<p class="files">${esc(f.path)}</p><div class="md"><img src="${encodeURI(f.path)}" alt="${esc(f.path)}" loading="lazy"></div>`;
+      else if(f.added!==undefined) added+=`<p class="files">${esc(f.path)}</p><div class="md">${f.path.endsWith('.json')?'<pre>'+esc(f.added.slice(0,3000))+(f.added.length>3000?'\n…':'')+'</pre>':md(f.added)}</div>`;
+    });
+    h+=`<article class="card"><div class="step">Step ${i+1} · ${c.hash}</div><h2>${esc(c.subject)}</h2>${when?`<p class="when">${esc(when)}</p>`:''}<div>${md(desc)}</div><p class="files">${c.files.map(f=>esc(f.path)).join(' · ')}</p>${added?`<details><summary>What this added</summary>${added}</details>`:''}</article>`;
+  });
+  return h;
+},
+redactions(){
+  let h='<p class="note">Every redaction in the final files, with the text just before it.</p>', n=0;
+  for(const [p,t] of Object.entries(D.final)){
+    const re=/\*\*\[Redacted:([\s\S]*?)\]\*\*/g; let m, items='';
+    while((m=re.exec(t))){n++; const before=t.slice(Math.max(0,m.index-160),m.index).replace(/\s+/g,' ');
+      items+=`<div class="card"><span class="ctx">…${esc(before)}</span> <span class="red">Redacted:${esc(m[1])}</span></div>`;}
+    if(items) h+=`<h3>${esc(p)}</h3>`+items;
+  }
+  return h.replace('Every redaction',`All ${n} redactions`);
+},
+files(){
+  return '<div class="filelist">'+Object.keys(D.final).map(p=>`<a href="#file/${encodeURIComponent(p)}">${esc(p)}</a>`).join('')+'</div>';
+},
+readme(){ return '<div class="md">'+md(D.final['README.md'])+'</div>'; }
+};
+function pressNav(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  let m;
+  if((m=h.match(/^src\/(\d+)$/))) return showFile(D.locs[m[1]].file,m[1]);
+  if(h.startsWith('file/')) return showFile(h.slice(5),null);
+  if((m=h.match(/^essay\/(\d+)$/))){ pressNav('essay'); document.getElementById('main').innerHTML=essayView(); return select(m[1],true); }
+  const v=views[h]?h:'essay'; pressNav(v);
+  document.getElementById('main').innerHTML=views[v](); scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.view});
+addEventListener('hashchange',route);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d; P=JSON.parse(D.final['provenance-draft-4.json']).sentences; route();})
+  .catch(e=>{document.getElementById('main').innerHTML='<p>Could not load data.json: '+esc(e.message)+'</p>';});
+</script>
+</body>
+</html>

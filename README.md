@@ -4,6 +4,8 @@ This repository holds the primary sources behind the essay [LINK TO THE POST]: t
 
 ## How to read it
 
+The easiest way in is the repository's web page, which opens on the essay itself. Each sentence is marked by where it came from: the author's notebook, his spoken margins, his chat messages, or Claude. Tap a sentence and you can jump straight to that spot in the source. The page is `index.html`; `build_site.py` regenerates its data from this repository.
+
 The commit history is the timeline. Each commit adds what happened next, in the order it happened, and its message says when. On GitHub, open the commit list and start from the bottom. From a clone:
 
 ```
