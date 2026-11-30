@@ -8,7 +8,7 @@ In one of the intermissions of the Thanksgiving weekend, on the couch, reveling 
 
 Here I was, the little guy. Just trying to do what Ms. Ross taught me in elementary school, to check the primary source. But my portal into an ever-more-difficult-to-navigate, noisy, dangerous, and destructive internet decided that it didn't want to. My secret policeman just didn't feel comfortable. Journalists must never use Claude for research.
 
-A mountain out of a molehill? Yes. The document was not hard to find. My google-fu is atrophied, but I still got it. All 167 pages, and I haven't even gotten through a quarter of it.
+A mountain out of a molehill? Yes. The document was [not hard to find](https://www.lesswrong.com/posts/reitXJgJXFzKpdKyd/beware-trivial-inconveniences). My google-fu is atrophied, but I still got it. All 167 pages, and I haven't even gotten through a quarter of it.
 
 But it is a real point on a line that had only ever been hypothetical to me. It is very real. This time I could still do the searching myself. That is the part that is going away.
 
@@ -42,5 +42,5 @@ Democracy dies in darkness.[10] Claude is blocking out the sun.
 6. Anthropic's usage policy prohibits building profiles of individuals for sale or disclosure without their agreement. It has no rules on advertising or marketing. Author: "I do use Claude to write marketing. I'm very bad at it. I've yet to send a single marketing email with it."
 7. Screenshot in Appendix H2. On 30 November, a day after the Claude conversation, the author gave ChatGPT the same first message. It returned a link to a third-party mirror and noted that the original is marked confidential. This was one run. An earlier, differently worded request on 29 November (Appendix H1) returned three links, two of them to the document.
 8. Author: "If there's something on the internet that a company or government doesn't want there, taking it off is a very difficult task. They might instead decide to flood the zone with primary sources that are manipulations in themselves, plastered across the internet at inhuman speed." A version of this has been done by hand: in 2017 Emmanuel Macron's campaign said it had planted forgeries among its own files before they were stolen and leaked ([CSIS](https://www.csis.org/analysis/macron-leaks-defeat-informational-warfare)).
-9. See "Gradual Disempowerment," Kulveit, Duvenaud, and co-authors, 2025.
+9. See "[Gradual Disempowerment](https://www.lesswrong.com/posts/pZhEQieM9otKXhxmd/gradual-disempowerment-systemic-existential-risks-from)," Kulveit, Duvenaud, and co-authors, 2025.
 10. The slogan of the Washington Post.
