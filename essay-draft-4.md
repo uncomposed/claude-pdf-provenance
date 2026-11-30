@@ -22,7 +22,7 @@ A recent study showed that Claude marks that school as a target about 20 times o
 
 At home, Claude applies that same data synthesis to help corporations target us. A company can buy up the personal information that keeps leaking onto the web and hand it over. Claude will happily synthesize, enrich, and build profiles to target you, when given the information.[6]
 
-I'm sorry, but I won't find that PDF for you.
+## I'm sorry, but I won't find that PDF for you
 
 I got my PDF anyway. ChatGPT, given the same words, came back in 23 seconds with a download link.[7] So all is well that ends well?
 

@@ -340,9 +340,9 @@
   {
    "n": 48,
    "paragraph": 11,
-   "text": "I'm sorry, but I won't find that PDF for you.",
+   "text": "I'm sorry, but I won't find that PDF for you",
    "source": "notebook",
-   "note": ""
+   "note": "In the LessWrong post this line is a section header, so it has no period"
   },
   {
    "n": 49,
