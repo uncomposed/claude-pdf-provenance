@@ -40,7 +40,7 @@ Every redaction is marked in the text in bold square brackets with a summary of 
 2. **Saved memory and preferences.** Two replies, one in A and one in I, in which Claude recited the author's stored memory notes. Each is replaced by a summary.
 3. **Contents of the confidential letter.** Lists of details taken from the letter are replaced by summaries in A and I, and one phrase in B. The summaries keep the points the essay relies on: the letter names no buyer, does not mention margin calls, and gives a different launch date. One of the removed items was a personal disclosure about a member of the fund manager's family.
 4. **Links toward the leaked copy.** One URL in A, and the site's name where it appeared as a source chip.
-5. **Links to private documents.** Private artifact links in A, B, E and I, and one document title and link in J.
+5. **Links to private documents.** Private artifact links in A, B, E, and I, and one document title and link in J.
 6. **A share link** to the unredacted first chat, in I. The share pages for A and B have been taken down, so these redacted copies are the only public versions.
 7. **The author's own site.** Its name, once, in B.
 8. **An unrelated note in the notebook.** About 70 words above the essay's title on page 1. Removed from D, masked in the scan, and references to it removed from E and F1.
@@ -51,7 +51,7 @@ Not redacted, by the author's choice: his insults to Claude, his profanity, the 
 ## How the transcripts were made
 
 - **A and B** were rebuilt by Claude from PDF snapshots of the shared chats. Speakers were assigned from the fonts in the PDF. One passage in B, where messages overlapped on the shared page, was reconstructed from character positions and is marked with a transcriber's note.
-- **E, I and J** were rebuilt from the conversation records in the author's account, keeping only what the chat page shows: message text and attachment names. Claude's tool use appears as short status lines in italics.
+- **E, I, and J** were rebuilt from the conversation records in the author's account, keeping only what the chat page shows: message text and attachment names. Claude's tool use appears as short status lines in italics.
 - **D** is a transcription of the notebook scans, with spelling and punctuation fixed.
 
 ## What is not here
@@ -62,4 +62,4 @@ Not redacted, by the author's choice: his insults to Claude, his profanity, the 
 
 ## AI involvement in this repository
 
-The transcripts, summaries, redactions, provenance file and this README were prepared by Claude at the author's direction. The author set the redaction rules and Claude applied them.
+The transcripts, summaries, redactions, provenance file, and this README were prepared by Claude at the author's direction. The author set the redaction rules and Claude applied them.
