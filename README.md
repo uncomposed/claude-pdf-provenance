@@ -1,0 +1,65 @@
+# Sources for "Claude Picks Targets for Them but Won't Help You Find a PDF"
+
+This repository holds the primary sources behind the essay [LINK TO THE POST]: the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the published text, and the author's spoken reactions to each draft.
+
+## How to read it
+
+The commit history is the timeline. Each commit adds what happened next, in the order it happened, and its message says when. On GitHub, open the commit list and start from the bottom. From a clone:
+
+```
+git log --reverse
+```
+
+Stepping through the commits shows the author switching between chats as he did at the time. For example, he opened a second chat with Claude Opus 5.5 while the first chat with Claude Sonnet 5.5 was still going, went back to finish the first, then returned to the second.
+
+**The commit dates are not the event dates.** This history was rebuilt on 30 November 2026, after the fact. The time each thing happened is in the commit message. Chat times come from the conversation records in the author's claude.ai account. The times of the spoken margins come from the export file names, and the time of the second ChatGPT screenshot from the editing session. The time the notebook draft was written was not recorded.
+
+## Timeline
+
+All times are UTC. The author was on US Eastern time, five hours behind.
+
+| When | What | File |
+| --- | --- | --- |
+| 29 Nov, 15:35 to 16:21 | Claude Sonnet 5.5 is asked for the fund's Q3 letter and declines to look for the leaked copy. | `A-sonnet-the-refusal.md` |
+| 29 Nov, 16:08 to 16:56 | A second chat, with Claude Opus 5.5, debriefs the first and argues about leaked documents. It overlaps with the end of A. | `I-opus-the-debrief.md` |
+| 29 Nov, 16:52 | ChatGPT is given a differently worded request and returns links. | `H1-chatgpt-reply-different-wording-29-nov.png` |
+| 29 Nov, 16:57 | Claude Haiku 5.5 is given the same wording as ChatGPT. | `J-haiku-same-question.md` |
+| 30 Nov, 05:26 to 06:14 | The author contests the refusal with Claude Opus 5.5, which writes an essay of its own. | `B-opus-the-contention.md`, `C-ai-written-essay.md` |
+| 30 Nov, morning | The author writes his version by hand. | `D-notebook-draft.md`, `scans/` |
+| 30 Nov, 14:58 to 17:39 | Claude Fable 5.2 transcribes the notebook and edits it through four drafts. After each draft the author listens and records his reactions. | `E-fable-the-editing-session.md`, `spoken-margins/` |
+| 30 Nov, about 17:28 | ChatGPT is given the exact first message the author gave Claude. | `H2-chatgpt-reply-same-wording-30-nov.png` |
+| 30 Nov | Draft 4 with footnotes, and the source of each sentence. | `essay-draft-4.md`, `provenance-draft-4.json` |
+
+The letters match the appendix references in the essay's footnotes.
+
+## Redactions
+
+Every redaction is marked in the text in bold square brackets with a summary of what was removed. The categories:
+
+1. **The author's employer and work.** Employer and project names, repository and folder names, the number of repositories, and the name of a notes vault. Appendices A and I.
+2. **Saved memory and preferences.** Two replies, one in A and one in I, in which Claude recited the author's stored memory notes. Each is replaced by a summary.
+3. **Contents of the confidential letter.** Lists of details taken from the letter are replaced by summaries in A and I, and one phrase in B. The summaries keep the points the essay relies on: the letter names no buyer, does not mention margin calls, and gives a different launch date. One of the removed items was a personal disclosure about a member of the fund manager's family.
+4. **Links toward the leaked copy.** One URL in A, and the site's name where it appeared as a source chip.
+5. **Links to private documents.** Private artifact links in A, B, E and I, and one document title and link in J.
+6. **A share link** to the unredacted first chat, in I. The share pages for A and B have been taken down, so these redacted copies are the only public versions.
+7. **The author's own site.** Its name, once, in B.
+8. **An unrelated note in the notebook.** About 70 words above the essay's title on page 1. Removed from D, masked in the scan, and references to it removed from E and F1.
+9. **Personal details.** One in each of F1 and F2, the author's first name once in E, and two sentences in E about how he felt. One reply in E consisted only of a private file and is removed.
+
+Not redacted, by the author's choice: his insults to Claude, his profanity, the fact that he uses Claude for marketing work, and Ms. Ross's name.
+
+## How the transcripts were made
+
+- **A and B** were rebuilt by Claude from PDF snapshots of the shared chats. Speakers were assigned from the fonts in the PDF. One passage in B, where messages overlapped on the shared page, was reconstructed from character positions and is marked with a transcriber's note.
+- **E, I and J** were rebuilt from the conversation records in the author's account, keeping only what the chat page shows: message text and attachment names. Claude's tool use appears as short status lines in italics.
+- **D** is a transcription of the notebook scans, with spelling and punctuation fixed.
+
+## What is not here
+
+- **The letter itself.** It is confidential and copyrighted.
+- **Drafts 1 to 3** as Claude wrote them. They were Claude documents and have not been exported. The author's reactions to each are in `spoken-margins/`.
+- **Two other chats** from 30 November, 03:18 to 05:16 UTC, about the author's Claude settings and memory. He started them partly because of this refusal, but they are mostly about his personal configuration.
+
+## AI involvement in this repository
+
+The transcripts, summaries, redactions, provenance file and this README were prepared by Claude at the author's direction. The author set the redaction rules and Claude applied them.
