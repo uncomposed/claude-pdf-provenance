@@ -51,6 +51,9 @@ h3{font:600 17px system-ui,sans-serif;margin:24px 0 8px}
 .legend span.sw{display:inline-block;min-width:150px}
 .panel{position:sticky;bottom:12px;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:12px 16px;font:15px/1.5 system-ui,sans-serif;margin-top:16px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .panel b{font-size:16px}
+.panel[hidden]{display:none}
+.panel .close{float:right;margin:-6px -8px 4px 10px;width:36px;height:36px;font:24px/1 system-ui,sans-serif;background:transparent;color:var(--fg);border:2px solid var(--fg);border-radius:50%;cursor:pointer}
+.panel .close:hover,.panel .close:focus-visible{background:var(--hl);color:var(--hl-fg);border-color:var(--hl)}
 .jump{display:inline-block;margin-top:8px;padding:6px 12px;border:2px solid var(--fg);border-radius:8px;text-decoration:none}
 .essay sup{font:12px system-ui;color:var(--muted)}
 .fn{font-size:15px;line-height:1.5}
@@ -88,7 +91,7 @@ const isEdited=x=>x.source!=='claude'&&x.source!=='chat1'&&/Claude/.test(x.note)
 
 function panelHTML(x){
   const s=SRC[x.source], L=D.locs[x.n];
-  let h=`<b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
+  let h=`<button class="close" type="button" aria-label="Close">×</button><b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
   if(L.line===null) h+=`No passage to jump to: this wording does not appear in the transcripts or the spoken margins, only in the essay itself.`;
   else if(L.score===1) h+=`<a class="jump" href="#src/${x.n}">Jump to it in ${esc(L.file)} →</a>`;
   else h+=`<a class="jump" href="#src/${x.n}">Jump to the closest passage in ${esc(L.file)} →</a><br><span class="note">The wording changed later, so this is the nearest match, not word for word.</span>`;
@@ -97,7 +100,7 @@ function panelHTML(x){
 function select(n,scroll){
   const el=document.querySelector(`.s[data-n="${n}"]`); if(!el) return;
   document.querySelectorAll('.s.sel').forEach(s=>s.classList.remove('sel')); el.classList.add('sel');
-  document.getElementById('panel').innerHTML=panelHTML(P.find(p=>p.n==n));
+  const pn=document.getElementById('panel'); pn.innerHTML=panelHTML(P.find(p=>p.n==n)); pn.hidden=false;
   if(scroll) el.scrollIntoView({block:'center'});
 }
 function essayView(){
@@ -105,7 +108,7 @@ function essayView(){
   const fns=(ess.split('## Footnotes')[1]||'').trim().split('\n').filter(l=>/^\d+\. /.test(l));
   const counts={}; P.forEach(x=>counts[x.source]=(counts[x.source]||0)+1);
   const nEd=P.filter(isEdited).length;
-  let h=`<p class="note">The essay, sentence by sentence. Tap any sentence to see where it came from, then jump straight to that spot in the source. The text matches the LessWrong post word for word; the post puts Claude's sentences in labelled boxes.</p><div class="legend">`;
+  let h=`<p class="note">The essay, sentence by sentence. Tap any sentence to see where it came from, then jump straight to that spot in the source. Close the box with × or Esc. The text matches the LessWrong post word for word; the post puts Claude's sentences in labelled boxes.</p><div class="legend">`;
   for(const [k,v] of Object.entries(SRC)) h+=`<div><span class="sw"><span class="s ${k}">${v.label}</span></span> ${counts[k]||0} sentences · ${v.sw}</div>`;
   h+=`<div><span class="sw"><span class="s edited">Author, edited by Claude</span></span> ${nEd} of the author's sentences reshaped by Claude · ✎ mark</div></div>`;
   h+=`<label class="toggle"><input type="checkbox" id="dim"> Fade the author's untouched sentences</label><div class="essay" id="essay">`;
@@ -115,10 +118,12 @@ function essayView(){
     const t=esc(x.text).replace(/\[(\d+)\]/g,'<sup>[$1]</sup>');
     h+=`<span class="s ${x.source}${isEdited(x)?' edited':''}" data-n="${x.n}" tabindex="0">${t}</span> `;
   });
-  h+=`</p></div><div class="panel" id="panel">Tap a sentence.</div><h3>Footnotes</h3><p class="note">Drafted by Claude, except passages marked "Author", which are the author's spoken words.</p><ol class="fn md">`+fns.map(l=>'<li>'+marked.parseInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  h+=`</p></div><div class="panel" id="panel" hidden></div><h3>Footnotes</h3><p class="note">Drafted by Claude, except passages marked "Author", which are the author's spoken words.</p><ol class="fn md">`+fns.map(l=>'<li>'+marked.parseInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
   return h;
 }
-document.addEventListener('click',e=>{const el=e.target.closest('.s[data-n]'); if(el) select(el.dataset.n,false);});
+function closePanel(){const pn=document.getElementById('panel'); if(pn) pn.hidden=true; document.querySelectorAll('.s.sel').forEach(s=>s.classList.remove('sel'));}
+document.addEventListener('click',e=>{if(e.target.closest('.panel .close')) return closePanel(); const el=e.target.closest('.s[data-n]'); if(el) select(el.dataset.n,false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closePanel();});
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.s[data-n]'); if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); select(el.dataset.n,false);}});
 document.addEventListener('change',e=>{if(e.target.id==='dim') document.getElementById('essay').classList.toggle('dim',e.target.checked);});
 
