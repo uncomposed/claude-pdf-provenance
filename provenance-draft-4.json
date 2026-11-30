@@ -1,0 +1,453 @@
+{
+ "sources": {
+  "notebook": "the author's handwritten draft of 30 Nov (Appendix D)",
+  "spoken": "the author's spoken margins or spoken replies (Appendix F, Appendix E)",
+  "chat1": "the first chat (Appendix A)",
+  "chat2": "the author's own messages in the second chat (Appendix B)",
+  "claude": "written by Claude in the editing session (Appendix E)"
+ },
+ "footnotes_written_by": "Claude, except passages marked 'Author:', which are the author's spoken words",
+ "sentences": [
+  {
+   "n": 1,
+   "paragraph": 1,
+   "text": "Disempowerment has been one of the easiest to understand and most compelling of the dangers from AGI.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "paragraph": 1,
+   "text": "Yet it always felt abstract to me.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "paragraph": 1,
+   "text": "No longer.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "paragraph": 2,
+   "text": "In one of the intermissions of the Thanksgiving weekend, on the couch, reveling in the satisfaction of a sandwich of leftovers, I noticed a hubbub on Twitter.",
+   "source": "notebook",
+   "note": "'sandwich' was illegible in the scan and supplied aloud by the author"
+  },
+  {
+   "n": 5,
+   "paragraph": 2,
+   "text": "A report from a hedge fund known for its compelling premises and for playing double or nothing.[1]",
+   "source": "notebook",
+   "note": "Claude replaced the notebook's 'and doubled money, into nothing' with 'and for playing double or nothing', a phrase from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 6,
+   "paragraph": 2,
+   "text": "Screenshots and overstatements were flying.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "paragraph": 2,
+   "text": "I clicked on a link to see it for myself.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "paragraph": 2,
+   "text": "It didn't work.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "paragraph": 2,
+   "text": "No matter, I thought: once on the internet, always on the internet.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "paragraph": 2,
+   "text": "I asked Claude to find it for me.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "paragraph": 2,
+   "text": "Instead it found some atrocious AI summaries.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "paragraph": 2,
+   "text": "That was odd.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "paragraph": 2,
+   "text": "I asked again for the link and it HAL 9000'd me.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "paragraph": 2,
+   "text": "\"I won't hunt for or download a leaked copy of the letter.\"[2]",
+   "source": "chat1",
+   "note": "the model's own words from the first chat; replaces the author's paraphrase in the notebook"
+  },
+  {
+   "n": 15,
+   "paragraph": 2,
+   "text": "The letter was confidential, it said, and copyrighted.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 3"
+  },
+  {
+   "n": 16,
+   "paragraph": 2,
+   "text": "Claude was just trying to protect the big guy from a ferocious little ant such as me.",
+   "source": "spoken",
+   "note": "spoken margin on draft 1"
+  },
+  {
+   "n": 17,
+   "paragraph": 2,
+   "text": "I am not proud to say I crashed out.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 18,
+   "paragraph": 3,
+   "text": "Here I was, the little guy.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 19,
+   "paragraph": 3,
+   "text": "Just trying to do what Ms. Ross taught me in elementary school, to check the primary source.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 20,
+   "paragraph": 3,
+   "text": "But my portal into an ever more difficult to navigate, noisy, dangerous and destructive internet decided that it didn't want to.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "paragraph": 3,
+   "text": "My secret policeman just didn't feel comfortable.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 22,
+   "paragraph": 3,
+   "text": "Journalists must never use Claude for research.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 23,
+   "paragraph": 4,
+   "text": "A mountain out of a molehill?",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 24,
+   "paragraph": 4,
+   "text": "Yes.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 25,
+   "paragraph": 4,
+   "text": "The document was not hard to find.",
+   "source": "notebook",
+   "note": "moved up from later in the notebook at the author's request (margin on draft 3)"
+  },
+  {
+   "n": 26,
+   "paragraph": 4,
+   "text": "My google-fu is atrophied, but I still got it.",
+   "source": "notebook",
+   "note": "moved up with the previous sentence"
+  },
+  {
+   "n": 27,
+   "paragraph": 4,
+   "text": "All 167 pages, and I haven't even gotten through a quarter of it.",
+   "source": "notebook",
+   "note": "reshaped by Claude from 'I haven't even gotten through a quarter of it, ~140 pages' per the author's spoken margin; 167 is from the first chat"
+  },
+  {
+   "n": 28,
+   "paragraph": 5,
+   "text": "But it is a real point on a line that had only ever been hypothetical to me.",
+   "source": "notebook",
+   "note": "'front' removed at the author's request; 'had only ever been' is Claude's smoothing"
+  },
+  {
+   "n": 29,
+   "paragraph": 5,
+   "text": "It is very real.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 30,
+   "paragraph": 5,
+   "text": "This time I could still do the searching myself.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4"
+  },
+  {
+   "n": 31,
+   "paragraph": 5,
+   "text": "That is the part that is going away.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4"
+  },
+  {
+   "n": 32,
+   "paragraph": 6,
+   "text": "Automation with AI has yet to come for many jobs.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 33,
+   "paragraph": 6,
+   "text": "It has a foothold in many, and for software engineering, math and targeting, what it does is flood the zone.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 34,
+   "paragraph": 7,
+   "text": "Industrial intelligence dislocates the human from the search space and from verification.",
+   "source": "notebook",
+   "note": "second 'from' added"
+  },
+  {
+   "n": 35,
+   "paragraph": 7,
+   "text": "Math has seen behemoths fall, and the mathematicians are still working on metabolizing the breakthroughs from months ago.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 36,
+   "paragraph": 7,
+   "text": "Software engineering sees agents write the code, run the tests and red team at such speed that it is possible to remove yourself from your own arms, buried in the code.",
+   "source": "notebook",
+   "note": "'arms' was illegible in the scan and supplied aloud by the author"
+  },
+  {
+   "n": 37,
+   "paragraph": 8,
+   "text": "Speed is valuable in competition.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 38,
+   "paragraph": 8,
+   "text": "It lets you outmaneuver, exploit and off-balance your opponent.",
+   "source": "notebook",
+   "note": "'opponent' for 'prey' per the author's spoken margin"
+  },
+  {
+   "n": 39,
+   "paragraph": 8,
+   "text": "Dismantling the A2/AD of Iran, the USA attacked more targets simultaneously than ever before in history, using Claude.[3]",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "paragraph": 8,
+   "text": "They targeted a school and killed at least 100 children.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 41,
+   "paragraph": 8,
+   "text": "It was a pinpoint strike.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 42,
+   "paragraph": 8,
+   "text": "Everything worked exactly as expected.[4]",
+   "source": "notebook",
+   "note": "the notebook's next sentence, 'The human was overwhelmed by the speed and quantity, and approved', was cut at the author's request"
+  },
+  {
+   "n": 43,
+   "paragraph": 9,
+   "text": "A recent study showed that Claude marks that school as a target about 20 times out of 30.",
+   "source": "notebook",
+   "note": "'marks that school as a target' for 'chooses to strike those children, that school', agreed aloud by the author"
+  },
+  {
+   "n": 44,
+   "paragraph": 9,
+   "text": "More than any other AI.[5]",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 45,
+   "paragraph": 10,
+   "text": "At home, Claude applies that same data synthesis to help corporations target us.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 46,
+   "paragraph": 10,
+   "text": "A company can buy up the personal information that keeps leaking onto the web and hand it over.",
+   "source": "claude",
+   "note": "Claude's compression of the author's spoken margin on draft 1; replaces two notebook sentences"
+  },
+  {
+   "n": 47,
+   "paragraph": 10,
+   "text": "Claude will happily synthesize, enrich and build profiles to target you, when given the information.[6]",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 48,
+   "paragraph": 11,
+   "text": "I'm sorry, but I won't find that PDF for you.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 49,
+   "paragraph": 12,
+   "text": "I got my PDF anyway.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4"
+  },
+  {
+   "n": 50,
+   "paragraph": 12,
+   "text": "ChatGPT, given the same words, came back in 23 seconds with a download link.[7]",
+   "source": "claude",
+   "note": "written by Claude from the author's screenshot (Appendix H2); corrects 'four links' in earlier drafts"
+  },
+  {
+   "n": 51,
+   "paragraph": 12,
+   "text": "So all is well that ends well?",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 52,
+   "paragraph": 13,
+   "text": "No, I think we are pretty much fucked.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 53,
+   "paragraph": 13,
+   "text": "Journalism is going the way of math and software engineering.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 54,
+   "paragraph": 13,
+   "text": "And six months from now, when the internet is flooded with chaff and humans have no chance at finding anything?[8]",
+   "source": "chat2",
+   "note": "the author's own message in the second chat"
+  },
+  {
+   "n": 55,
+   "paragraph": 13,
+   "text": "Pray, what technology would be essential in cross-correlation and building the signal from the noise to help journalists sift through primary sources?",
+   "source": "chat2",
+   "note": "the author's own message in the second chat"
+  },
+  {
+   "n": 56,
+   "paragraph": 13,
+   "text": "Oh wait.",
+   "source": "chat2",
+   "note": "the author's own message in the second chat"
+  },
+  {
+   "n": 57,
+   "paragraph": 14,
+   "text": "But journalism is so much more important.",
+   "source": "notebook",
+   "note": "'journalism' for 'it'"
+  },
+  {
+   "n": 58,
+   "paragraph": 14,
+   "text": "It is how the rest of us find out what the powerful are doing.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4"
+  },
+  {
+   "n": 59,
+   "paragraph": 14,
+   "text": "One of the fears with AI is that even if it can be controlled or corralled, the group controlling it might decide they should be in charge.",
+   "source": "notebook",
+   "note": ""
+  },
+  {
+   "n": 60,
+   "paragraph": 14,
+   "text": "Usurpation, the end of self-rule, living under the whim of those more powerful than you, with no recourse.[9]",
+   "source": "notebook",
+   "note": "'end' for 'death' and 'and dying' removed, both at the author's request"
+  },
+  {
+   "n": 61,
+   "paragraph": 14,
+   "text": "On that couch, I very much felt something other than me being put first.",
+   "source": "spoken",
+   "note": "reshaped by Claude from the author's spoken 'I very much felt the prioritization of something other than me'"
+  },
+  {
+   "n": 62,
+   "paragraph": 15,
+   "text": "Democracy dies in darkness.[10]",
+   "source": "notebook",
+   "note": "the Washington Post's slogan"
+  },
+  {
+   "n": 63,
+   "paragraph": 15,
+   "text": "Claude is blocking out the sun.",
+   "source": "notebook",
+   "note": "'Claude' for 'AI', changed by Claude after the author said the charge is against Anthropic's model"
+  }
+ ]
+}
