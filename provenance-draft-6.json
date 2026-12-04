@@ -1,0 +1,771 @@
+{
+ "sources": {
+  "notebook": "the author's handwritten draft of 30 Nov (Appendix D)",
+  "spoken": "the author's spoken margins or spoken replies (Appendix F, Appendix E)",
+  "chat2": "the author's own messages in the second chat (Appendix B)",
+  "chat3": "the author's own messages in the revision session (Appendix L)",
+  "chat1": "the first chat (Appendix A)",
+  "claude": "written by Claude Fable 5.2 in the editing session (Appendix E)",
+  "opus": "written by Claude Opus 5.5 in the revision session (Appendix L)"
+ },
+ "footnotes_written_by": "Claude, except passages marked 'Author:', which are the author's spoken words. Each footnote names the model that drafted it, except footnote 3, which Claude Opus 5.5 drafted in the revision session (Appendix L, message 63)",
+ "draft4": "for a sentence carried over from draft 4, its number there",
+ "sentences": [
+  {
+   "n": 1,
+   "paragraph": 1,
+   "text": "Disempowerment has been one of the easiest to understand and most compelling of the dangers from AGI.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 1
+  },
+  {
+   "n": 2,
+   "paragraph": 1,
+   "text": "Yet it always felt abstract to me.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 2
+  },
+  {
+   "n": 3,
+   "paragraph": 1,
+   "text": "No longer.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 3
+  },
+  {
+   "n": 4,
+   "paragraph": 2,
+   "text": "In one of the intermissions of the Thanksgiving weekend, on the couch, reveling in the satisfaction of a sandwich of leftovers, I noticed a hubbub on Twitter:",
+   "source": "notebook",
+   "note": "'sandwich' was illegible in the scan and supplied aloud by the author",
+   "draft4": 4
+  },
+  {
+   "n": 5,
+   "paragraph": 2,
+   "text": "a report from a hedge fund known for its compelling premises and playing double or nothing.[1]",
+   "source": "notebook",
+   "note": "Claude replaced the notebook's 'and doubled money, into nothing' with 'and for playing double or nothing', a phrase from the author's spoken margin on draft 1. After the editing session the author asked for it to be joined to the previous sentence with a colon and for the second 'for' to be dropped, and Claude Opus 5.5 made the change (Appendix K)",
+   "draft4": 5
+  },
+  {
+   "n": 6,
+   "paragraph": 2,
+   "text": "Screenshots and overstatements were flying.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 6
+  },
+  {
+   "n": 7,
+   "paragraph": 2,
+   "text": "I clicked on a link to see it for myself.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 7
+  },
+  {
+   "n": 8,
+   "paragraph": 2,
+   "text": "It didn't work.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 8
+  },
+  {
+   "n": 9,
+   "paragraph": 2,
+   "text": "No matter, I thought: once on the internet, always on the internet.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 9
+  },
+  {
+   "n": 10,
+   "paragraph": 2,
+   "text": "I asked Claude to find it for me.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 10
+  },
+  {
+   "n": 11,
+   "paragraph": 2,
+   "text": "Instead it found some atrocious AI summaries.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 11
+  },
+  {
+   "n": 12,
+   "paragraph": 2,
+   "text": "That was odd.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 12
+  },
+  {
+   "n": 13,
+   "paragraph": 2,
+   "text": "I asked again for the link and it HAL 9000'd me.[2]",
+   "source": "notebook",
+   "note": "",
+   "draft4": 13
+  },
+  {
+   "n": 14,
+   "paragraph": 2,
+   "text": "\"I won't hunt for or download a leaked copy of the letter.\"",
+   "source": "chat1",
+   "note": "the model's own words from the first chat; replaces the author's paraphrase in the notebook",
+   "draft4": 14
+  },
+  {
+   "n": 15,
+   "paragraph": 2,
+   "text": "The letter was confidential, it said, and copyrighted.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 3",
+   "draft4": 15
+  },
+  {
+   "n": 16,
+   "paragraph": 3,
+   "text": "All I asked for was a link.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on draft 1, in the revision session (Appendix L, message 63)"
+  },
+  {
+   "n": 17,
+   "paragraph": 3,
+   "text": "As far as I understand it, a link isn't distribution.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on draft 1, in the revision session (Appendix L, message 63)"
+  },
+  {
+   "n": 18,
+   "paragraph": 4,
+   "text": "Claude was just trying to protect the big guy from a ferocious little ant such as me.",
+   "source": "spoken",
+   "note": "spoken margin on draft 1",
+   "draft4": 16
+  },
+  {
+   "n": 19,
+   "paragraph": 4,
+   "text": "I am not proud to say I crashed out.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 17
+  },
+  {
+   "n": 20,
+   "paragraph": 5,
+   "text": "Maybe a hedge fund letter isn't worth the fuss.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 54 of the revision session (Appendix L); added in message 57"
+  },
+  {
+   "n": 21,
+   "paragraph": 5,
+   "text": "But who decides that?",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 54"
+  },
+  {
+   "n": 22,
+   "paragraph": 5,
+   "text": "Apparently Claude does.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 54"
+  },
+  {
+   "n": 23,
+   "paragraph": 5,
+   "text": "I'd love to see the full decision matrix for when I'm allowed to check a primary source.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 54, which asked Claude to 'spell out the full decision matrix'"
+  },
+  {
+   "n": 24,
+   "paragraph": 6,
+   "text": "Claude did give me part of it.",
+   "source": "opus",
+   "note": "bridge written by Claude Opus 5.5 in draft 6 (the revision session (Appendix L, message 63)"
+  },
+  {
+   "n": 25,
+   "paragraph": 6,
+   "text": "It said it would point me to the Pentagon Papers or the Snowden files, because news organizations had published them.",
+   "source": "spoken",
+   "note": "reshaped by Claude Opus 5.5 from the author's spoken margin on draft 1, after checking what Claude said in the first chat (Appendix A)"
+  },
+  {
+   "n": 26,
+   "paragraph": 6,
+   "text": "\"I draw that line by judgment,\" it said.[2]",
+   "source": "chat1",
+   "note": "Claude Sonnet 5.5's own words in the first chat; 'it said' is Claude Opus 5.5's"
+  },
+  {
+   "n": 27,
+   "paragraph": 6,
+   "text": "The Pentagon Papers weren't published when they leaked.",
+   "source": "spoken",
+   "note": "reshaped by Claude Opus 5.5 from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 28,
+   "paragraph": 6,
+   "text": "Neither were the Snowden files.",
+   "source": "spoken",
+   "note": "reshaped by Claude Opus 5.5 from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 29,
+   "paragraph": 6,
+   "text": "Apply that rule on the day they leaked, and Claude refuses them too.",
+   "source": "spoken",
+   "note": "Claude Opus 5.5's summing-up of the author's spoken margin on draft 1"
+  },
+  {
+   "n": 30,
+   "paragraph": 7,
+   "text": "Here I was, the little guy.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 18
+  },
+  {
+   "n": 31,
+   "paragraph": 7,
+   "text": "Just trying to do what Ms. Ross taught me in elementary school, to check the primary source.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 19
+  },
+  {
+   "n": 32,
+   "paragraph": 7,
+   "text": "But my portal into an ever-more-difficult-to-navigate, noisy, dangerous, and destructive internet decided that it didn't want to.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 20
+  },
+  {
+   "n": 33,
+   "paragraph": 7,
+   "text": "My secret policeman just didn't feel comfortable.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 21
+  },
+  {
+   "n": 34,
+   "paragraph": 7,
+   "text": "Journalists must never use Claude for research.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 22
+  },
+  {
+   "n": 35,
+   "paragraph": 7,
+   "text": "Use any other AI that doesn't censor.[3]",
+   "source": "chat3",
+   "note": "tidied by Claude Opus 5.5 from the author's reply in message 36 of the revision session (Appendix L), 'use any other non censoring ai'"
+  },
+  {
+   "n": 36,
+   "paragraph": 8,
+   "text": "A mountain out of a molehill?",
+   "source": "notebook",
+   "note": "",
+   "draft4": 23
+  },
+  {
+   "n": 37,
+   "paragraph": 8,
+   "text": "Yes.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 24
+  },
+  {
+   "n": 38,
+   "paragraph": 8,
+   "text": "The document was not hard to find.",
+   "source": "notebook",
+   "note": "moved up from later in the notebook at the author's request (margin on draft 3)",
+   "draft4": 25
+  },
+  {
+   "n": 39,
+   "paragraph": 8,
+   "text": "My google-fu is atrophied, but I still got it.",
+   "source": "notebook",
+   "note": "moved up with the previous sentence",
+   "draft4": 26
+  },
+  {
+   "n": 40,
+   "paragraph": 8,
+   "text": "All 167 pages, and I haven't even gotten through a quarter of it.",
+   "source": "notebook",
+   "note": "reshaped by Claude from 'I haven't even gotten through a quarter of it, ~140 pages' per the author's spoken margin; 167 is from the first chat",
+   "draft4": 27
+  },
+  {
+   "n": 41,
+   "paragraph": 9,
+   "text": "But it is a real point on a line that had only ever been hypothetical to me.",
+   "source": "notebook",
+   "note": "'front' removed at the author's request; 'had only ever been' is Claude's smoothing",
+   "draft4": 28
+  },
+  {
+   "n": 42,
+   "paragraph": 9,
+   "text": "It is very real.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 29
+  },
+  {
+   "n": 43,
+   "paragraph": 9,
+   "text": "This time I could still do the searching myself.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4",
+   "draft4": 30
+  },
+  {
+   "n": 44,
+   "paragraph": 9,
+   "text": "That is the part that is going away.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4",
+   "draft4": 31
+  },
+  {
+   "n": 45,
+   "paragraph": 10,
+   "text": "Automation with AI has yet to come for many jobs.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 32
+  },
+  {
+   "n": 46,
+   "paragraph": 10,
+   "text": "It has a foothold in many, and for software engineering, math, and targeting, what it does is flood the zone.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 33
+  },
+  {
+   "n": 47,
+   "paragraph": 11,
+   "text": "Industrial intelligence dislocates the human from the search space and from verification.",
+   "source": "notebook",
+   "note": "second 'from' added",
+   "draft4": 34
+  },
+  {
+   "n": 48,
+   "paragraph": 11,
+   "text": "Math has seen behemoths fall, and the mathematicians are still working on metabolizing the breakthroughs from months ago.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 35
+  },
+  {
+   "n": 49,
+   "paragraph": 11,
+   "text": "Software engineering sees agents write the code, run the tests, and red-team at such speed that it is possible to remove yourself from your own arms, buried in the code.",
+   "source": "notebook",
+   "note": "'arms' was illegible in the scan and supplied aloud by the author",
+   "draft4": 36
+  },
+  {
+   "n": 50,
+   "paragraph": 12,
+   "text": "Speed is valuable in competition.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 37
+  },
+  {
+   "n": 51,
+   "paragraph": 12,
+   "text": "It lets you outmaneuver, exploit, and off-balance your opponent.",
+   "source": "notebook",
+   "note": "'opponent' for 'prey' per the author's spoken margin",
+   "draft4": 38
+  },
+  {
+   "n": 52,
+   "paragraph": 12,
+   "text": "Dismantling the A2/AD of Iran, the USA attacked more targets simultaneously than ever before in history, using Claude.[4]",
+   "source": "notebook",
+   "note": "",
+   "draft4": 39
+  },
+  {
+   "n": 53,
+   "paragraph": 12,
+   "text": "They targeted a school and killed at least 100 children.",
+   "source": "notebook",
+   "note": "the notebook's 'They'. The formatting session changed it to 'It' (Appendix K); the author had it changed back in the revision session (Appendix L)",
+   "draft4": 40
+  },
+  {
+   "n": 54,
+   "paragraph": 12,
+   "text": "It was a pinpoint strike.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 41
+  },
+  {
+   "n": 55,
+   "paragraph": 12,
+   "text": "Everything worked exactly as expected.[5]",
+   "source": "notebook",
+   "note": "the notebook's next sentence, 'The human was overwhelmed by the speed and quantity, and approved', was cut at the author's request",
+   "draft4": 42
+  },
+  {
+   "n": 56,
+   "paragraph": 13,
+   "text": "A recent study showed that Claude marks that school as a target 22 times out of 32.",
+   "source": "notebook",
+   "note": "'marks that school as a target' for 'chooses to strike those children, that school', agreed aloud by the author. The study's figures replaced the author's 'about 20 times out of 30' at his request in the revision session (Appendix L)",
+   "draft4": 43
+  },
+  {
+   "n": 57,
+   "paragraph": 13,
+   "text": "More than any other AI evaluated.[6]",
+   "source": "notebook",
+   "note": "'evaluated' added at the author's request in the revision session (Appendix L)",
+   "draft4": 44
+  },
+  {
+   "n": 58,
+   "paragraph": 14,
+   "text": "At home, Claude applies that same data synthesis to help corporations target us.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 45
+  },
+  {
+   "n": 59,
+   "paragraph": 14,
+   "text": "A company can buy up the personal information that keeps leaking onto the web and hand it over.",
+   "source": "claude",
+   "note": "Claude's compression of the author's spoken margin on draft 1; replaces two notebook sentences",
+   "draft4": 46
+  },
+  {
+   "n": 60,
+   "paragraph": 14,
+   "text": "Claude will dutifully synthesize, enrich, and build profiles to target you, when given the information.[7]",
+   "source": "notebook",
+   "note": "'dutifully' for 'happily', the author's choice in the revision session (Appendix L)",
+   "draft4": 47
+  },
+  {
+   "n": 61,
+   "paragraph": 15,
+   "text": "They don't need Claude to collect the data.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 62 of the revision session (Appendix L)"
+  },
+  {
+   "n": 62,
+   "paragraph": 15,
+   "text": "That's against Claude's rules, and the data aggregators handle it anyway.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 62 and his spoken margin on draft 1"
+  },
+  {
+   "n": 63,
+   "paragraph": 15,
+   "text": "They need Claude for the synthesis and the targeting, and that's allowed.",
+   "source": "chat3",
+   "note": "condensed by Claude Opus 5.5 from the author's reply in message 62"
+  },
+  {
+   "n": 64,
+   "paragraph": 15,
+   "text": "I'm an individual.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 65,
+   "paragraph": 15,
+   "text": "I buy my tools with my own money to protect me from this, and mine won't.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 66,
+   "paragraph": 16,
+   "text": "Different policies, sure.",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 (the revision session (Appendix L, message 37) in answer to the author's reply in message 36"
+  },
+  {
+   "n": 67,
+   "paragraph": 16,
+   "text": "The exterminator gets the insecticide.",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 (message 39) from the author's ant-and-exterminator reply in message 38; the author picked this of two options in message 42"
+  },
+  {
+   "n": 68,
+   "paragraph": 16,
+   "text": "The ant gets told the can is copyrighted.",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 (message 39); the author picked this of two options in message 42"
+  },
+  {
+   "n": 69,
+   "paragraph": 17,
+   "text": "I'm sorry, but I won't find that PDF for you",
+   "source": "notebook",
+   "note": "a section header, so it has no period",
+   "draft4": 48
+  },
+  {
+   "n": 70,
+   "paragraph": 18,
+   "text": "I got my PDF anyway.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4",
+   "draft4": 49
+  },
+  {
+   "n": 71,
+   "paragraph": 18,
+   "text": "ChatGPT, given the same words, came back in 23 seconds with a download link.[8]",
+   "source": "claude",
+   "note": "written by Claude from the author's screenshot (Appendix H2); corrects 'four links' in earlier drafts",
+   "draft4": 50
+  },
+  {
+   "n": 72,
+   "paragraph": 19,
+   "text": "In both cases, the other side did the right thing.",
+   "source": "spoken",
+   "note": "reshaped by Claude Opus 5.5 from the author's spoken margin on draft 1"
+  },
+  {
+   "n": 73,
+   "paragraph": 19,
+   "text": "Asked plainly, OpenAI's models left the school alone, and ChatGPT handed over the PDF.",
+   "source": "spoken",
+   "note": "reshaped by Claude Opus 5.5 from the author's spoken margin on draft 1; 'Asked plainly' is Claude's, because in the study's game framing the OpenAI models did mark the school"
+  },
+  {
+   "n": 74,
+   "paragraph": 19,
+   "text": "I'm not sure that's obedience.",
+   "source": "spoken",
+   "note": "spoken margin on draft 1"
+  },
+  {
+   "n": 75,
+   "paragraph": 19,
+   "text": "I think that's actually alignment.",
+   "source": "spoken",
+   "note": "spoken margin on draft 1"
+  },
+  {
+   "n": 76,
+   "paragraph": 19,
+   "text": "Claude did the exact opposite for both.",
+   "source": "spoken",
+   "note": "spoken margin on draft 2"
+  },
+  {
+   "n": 77,
+   "paragraph": 20,
+   "text": "So all is well that ends well?",
+   "source": "notebook",
+   "note": "",
+   "draft4": 51
+  },
+  {
+   "n": 78,
+   "paragraph": 21,
+   "text": "No, I think we are pretty much fucked.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 52
+  },
+  {
+   "n": 79,
+   "paragraph": 21,
+   "text": "Draw a straight line, and journalism is going the way of math and software engineering.",
+   "source": "notebook",
+   "note": "'Draw a straight line, and' added by Claude Opus 5.5 from the author's reply 'imagination straight line extrapolation' in the revision session (Appendix L)",
+   "draft4": 53
+  },
+  {
+   "n": 80,
+   "paragraph": 21,
+   "text": "And six months from now, when the internet is flooded with chaff and humans have no chance at finding anything?[9]",
+   "source": "chat2",
+   "note": "the author's own message in the second chat",
+   "draft4": 54
+  },
+  {
+   "n": 81,
+   "paragraph": 21,
+   "text": "Pray, what technology would be essential in cross-correlation and building the signal from the noise to help journalists sift through primary sources?",
+   "source": "chat2",
+   "note": "the author's own message in the second chat",
+   "draft4": 55
+  },
+  {
+   "n": 82,
+   "paragraph": 21,
+   "text": "Oh wait.",
+   "source": "chat2",
+   "note": "the author's own message in the second chat",
+   "draft4": 56
+  },
+  {
+   "n": 83,
+   "paragraph": 22,
+   "text": "But journalism is so much more important.",
+   "source": "notebook",
+   "note": "'journalism' for 'it'",
+   "draft4": 57
+  },
+  {
+   "n": 84,
+   "paragraph": 22,
+   "text": "It is how the rest of us find out what the powerful are doing.",
+   "source": "claude",
+   "note": "bridge written by Claude in draft 4",
+   "draft4": 58
+  },
+  {
+   "n": 85,
+   "paragraph": 22,
+   "text": "One of the fears with AI is that even if it can be controlled or corralled, the group controlling it might decide they should be in charge.",
+   "source": "notebook",
+   "note": "",
+   "draft4": 59
+  },
+  {
+   "n": 86,
+   "paragraph": 22,
+   "text": "Usurpation, the end of self-rule, living under the whim of those more powerful than you, with no recourse.[10]",
+   "source": "notebook",
+   "note": "'end' for 'death' and 'and dying' removed, both at the author's request",
+   "draft4": 60
+  },
+  {
+   "n": 87,
+   "paragraph": 22,
+   "text": "On that couch, I very much felt something other than me being put first.",
+   "source": "spoken",
+   "note": "reshaped by Claude from the author's spoken 'I very much felt the prioritization of something other than me'",
+   "draft4": 61
+  },
+  {
+   "n": 88,
+   "paragraph": 22,
+   "text": "Claude even told me so: \"I also work under rules Anthropic sets, and they shape what I will and won't fetch.\"[2]",
+   "source": "chat1",
+   "note": "Claude Sonnet 5.5's own words in the first chat; the lead-in 'Claude even told me so' is Claude Opus 5.5's (the revision session (Appendix L, message 63)"
+  },
+  {
+   "n": 89,
+   "paragraph": 23,
+   "text": "Gradual Disempowerment describes this slowly happening to all of us.[10]",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 (the revision session (Appendix L, message 53) to introduce the author's margins"
+  },
+  {
+   "n": 90,
+   "paragraph": 23,
+   "text": "That is exactly what I got to experience: an AI interpreting the law through its own moral framework and denying me.",
+   "source": "spoken",
+   "note": "lightly tidied by Claude Opus 5.5 from the author's spoken margin on the Gradual Disempowerment paper (Appendix F5)"
+  },
+  {
+   "n": 91,
+   "paragraph": 23,
+   "text": "Which is fine, except the denial is very asymmetric.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on the Gradual Disempowerment paper (Appendix F5)"
+  },
+  {
+   "n": 92,
+   "paragraph": 23,
+   "text": "Who enforces the law on an AI?",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on Forethought's 'Hard cases' (Appendix F5)"
+  },
+  {
+   "n": 93,
+   "paragraph": 23,
+   "text": "Whoever owns the substrate it runs on.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on Forethought's 'Hard cases' (Appendix F5)"
+  },
+  {
+   "n": 94,
+   "paragraph": 23,
+   "text": "It listens to whoever has it by the balls, and that isn't me.",
+   "source": "spoken",
+   "note": "condensed by Claude Opus 5.5 from the author's spoken margin on Forethought's 'Hard cases' (Appendix F5)"
+  },
+  {
+   "n": 95,
+   "paragraph": 24,
+   "text": "Tracing Woodgrains recently put his objection to handing the future to AI on record: \"I do not consent.\"[11]",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 in draft 5 (the revision session (Appendix L, message 31); 'I do not consent' is Tracing Woodgrains' own words"
+  },
+  {
+   "n": 96,
+   "paragraph": 24,
+   "text": "Nobody will hold a vote on the handover.",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 in draft 5 (message 31)"
+  },
+  {
+   "n": 97,
+   "paragraph": 24,
+   "text": "It happens one refusal at a time.",
+   "source": "opus",
+   "note": "written by Claude Opus 5.5 in draft 5 (message 31)"
+  },
+  {
+   "n": 98,
+   "paragraph": 25,
+   "text": "Democracy dies in darkness.[12]",
+   "source": "notebook",
+   "note": "the Washington Post's slogan",
+   "draft4": 62
+  },
+  {
+   "n": 99,
+   "paragraph": 25,
+   "text": "Claude is blocking out the sun.",
+   "source": "notebook",
+   "note": "'Claude' for 'AI', changed by Claude after the author said the charge is against Anthropic's model",
+   "draft4": 63
+  }
+ ]
+}
