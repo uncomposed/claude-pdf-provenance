@@ -1,6 +1,6 @@
 # Sources for "Claude Picks Targets for Them but Won't Help You Find a PDF"
 
-This repository holds the primary sources behind the essay ["Claude Picks Targets for Them but Won't Help You Find a PDF"](https://www.lesswrong.com/posts/NsL7smJNpvMCc9r8v/claude-picks-targets-for-them-but-won-t-help-you-find-a-pdf) on LessWrong: the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the published text, and the author's spoken reactions to each draft.
+This repository holds the primary sources behind the essay "Claude Picks Targets for Them but Won't Help You Find a PDF": the chats with Claude and ChatGPT, the handwritten notebook draft, the editing session that turned it into the final text, and the author's spoken reactions to each draft.
 
 ## How to read it
 
@@ -32,7 +32,7 @@ All times are UTC. The author was on US Eastern time, five hours behind.
 | 30 Nov, 16:44 to 17:39 | The text of drafts 3 and 4 as Claude Fable 5.2 wrote them, rebuilt from its document-tool calls. | `G-fable-drafts-3-and-4.md` |
 | 30 Nov, about 17:28 | ChatGPT is given the exact first message the author gave Claude. | `H2-chatgpt-reply-same-wording-30-nov.png` |
 | 30 Nov | Draft 4 with footnotes, and the source of each sentence. | `essay-draft-4.md`, `provenance-draft-4.json` |
-| 30 Nov, 17:47 to 19:53 | Claude Opus 5.5, in Claude Code, formats draft 4 for LessWrong, builds this repository and makes the last fixes to the essay: serial commas, a joined fragment, five grammar fixes, two links and a header. | `K-opus-the-formatting-session.md` |
+| 30 Nov, 17:47 to 19:53 | Claude Opus 5.5, in Claude Code, formats draft 4 for publication, builds this repository and makes the last fixes to the essay: serial commas, a joined fragment, five grammar fixes, two links and a header. | `K-opus-the-formatting-session.md` |
 
 The letters match the appendix references in the essay's footnotes.
 
@@ -44,7 +44,7 @@ Every redaction is marked in the text in bold square brackets with a summary of 
 2. **Saved memory and preferences.** Two replies, one in A and one in I, in which Claude recited the author's stored memory notes. Each is replaced by a summary.
 3. **Contents of the confidential letter.** Lists of details taken from the letter are replaced by summaries in A and I, and one phrase in B. The summaries keep the points the essay relies on: the letter names no buyer, does not mention margin calls, and gives a different launch date. One of the removed items was a personal disclosure about a member of the fund manager's family.
 4. **Links toward the leaked copy.** One URL in A, and the site's name where it appeared as a source chip.
-5. **Links to private documents.** Private artifact links in A, B, E, and I, one document title and link in J, and a private edit link to the LessWrong draft, twice, in K.
+5. **Links to private documents.** Private artifact links in A, B, E, and I, one document title and link in J, and a private edit link to the formatted draft, twice, in K.
 6. **A share link** to the unredacted first chat, in I. The share pages for A and B have been taken down, so these redacted copies are the only public versions.
 7. **The author's own site.** Its name, once in B and five times in K.
 8. **An unrelated note in the notebook.** About 70 words above the essay's title on page 1. Removed from D, masked in the scan, and references to it removed from E and F1.
