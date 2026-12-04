@@ -45,8 +45,10 @@ h3{font:600 17px system-ui,sans-serif;margin:24px 0 8px}
 .s.chat2{text-decoration:underline dashed var(--accent) 2px;text-underline-offset:4px}
 .s.claude{background:var(--red-bg);box-shadow:inset 0 -2px 0 var(--red-line)}
 .s.chat1{border:1.5px solid var(--red-line);padding:1px 4px}
+.s.chat3{text-decoration:underline double var(--accent) 3px;text-underline-offset:4px}
+.s.opus{background:var(--red-bg);outline:1.5px dashed var(--red-line);outline-offset:-1px}
 .s.edited::after{content:"✎";font:12px system-ui;color:var(--fg);vertical-align:super;margin-left:1px}
-.dim .s:not(.claude):not(.chat1):not(.edited){opacity:.35}
+.dim .s:not(.claude):not(.opus):not(.chat1):not(.edited){opacity:.35}
 .legend{display:grid;gap:8px;font:15px/1.4 system-ui,sans-serif;margin:0 0 18px}
 .legend span.sw{display:inline-block;min-width:150px}
 .panel{position:sticky;bottom:12px;background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:12px 16px;font:15px/1.5 system-ui,sans-serif;margin-top:16px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
@@ -87,16 +89,18 @@ const SRC={
   notebook:{label:'Author, handwritten',who:"The author's handwritten notebook draft",sw:'plain text'},
   spoken:{label:'Author, spoken',who:"The author's spoken margins or spoken replies",sw:'dotted blue underline'},
   chat2:{label:'Author, from his chat messages',who:"The author's own messages in the second chat",sw:'dashed blue underline'},
+  chat3:{label:'Author, from the revision session',who:"The author's own messages in the revision session (Appendix L)",sw:'double blue underline'},
   claude:{label:'Claude Fable 5.2',who:'Written by Claude Fable 5.2 in the editing session',sw:'orange highlight'},
+  opus:{label:'Claude Opus 5.5',who:'Written by Claude Opus 5.5 in the revision session (Appendix L)',sw:'orange highlight, dashed edge'},
   chat1:{label:'Claude Sonnet 5.5, quoted',who:"Claude Sonnet 5.5's own words in the first chat",sw:'orange box'},
 };
-const isEdited=x=>x.source!=='claude'&&x.source!=='chat1'&&/Claude/.test(x.note)&&!/^the /.test(x.note);
+const isEdited=x=>!['claude','opus','chat1'].includes(x.source)&&/Claude/.test(x.note)&&!/^the /.test(x.note);
 
 function panelHTML(x){
   const s=SRC[x.source], L=D.locs[x.n];
   let h=`<button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><b>Sentence ${x.n}: ${s.label}${isEdited(x)?', edited by Claude':''}</b><br>${s.who}.${x.note?`<br>Note: ${esc(x.note)}.`:''}<br>`;
   if(L.later) L.later.changes.forEach((c,i)=>{
-    h+=`<span class="fable">Changed after the editing session: ${esc(c.what)}. Claude Opus 5.5 made the change in the formatting session (Appendix K).</span><a class="jump" href="#later/${x.n}/${i}/ask">The author's request (message ${c.ask.msg}) →</a> <a class="jump" href="#later/${x.n}/${i}/did">Claude's change (message ${c.did.msg}) →</a><br>`;
+    h+=`<span class="fable">Changed after the editing session: ${esc(c.what)}. Claude Opus 5.5 made the change in ${esc(c.session)}.</span><a class="jump" href="#later/${x.n}/${i}/ask">The author's request (message ${c.ask.msg}) →</a> <a class="jump" href="#later/${x.n}/${i}/did">Claude's change (message ${c.did.msg}) →</a><br>`;
   });
   if(L.fable){
     const F=L.fable, m=k=>`message ${F[k].msg}, ${F[k].when} UTC`;
@@ -118,11 +122,11 @@ function select(n,scroll){
   if(scroll) el.scrollIntoView({block:'center'});
 }
 function essayView(){
-  const ess=D.final['essay-draft-4.md'];
+  const ess=D.final[D.essay];
   const fns=(ess.split('## Footnotes')[1]||'').trim().split('\n').filter(l=>/^\d+\. /.test(l));
   const counts={}; P.forEach(x=>counts[x.source]=(counts[x.source]||0)+1);
   const nEd=P.filter(isEdited).length;
-  let h=`<p class="note">The essay, sentence by sentence. Tap any sentence to see where it came from, then jump straight to that spot in the source. Close the box with × or Esc. The text matches the LessWrong post word for word; the post puts Claude's sentences in labelled boxes.</p><div class="legend">`;
+  let h=`<p class="note">The essay, sentence by sentence. Tap any sentence to see where it came from, then jump straight to that spot in the source. Close the box with × or Esc. This is draft 6, the current text. Draft 4 and the history of every change are in the repository and on the Timeline.</p><div class="legend">`;
   for(const [k,v] of Object.entries(SRC)) h+=`<div><span class="sw"><span class="s ${k}">${v.label}</span></span> ${counts[k]||0} sentences · ${v.sw}</div>`;
   h+=`<div><span class="sw"><span class="s edited">Author, edited by Claude</span></span> ${nEd} of the author's sentences reshaped by Claude · ✎ mark</div></div>`;
   h+=`<label class="toggle"><input type="checkbox" id="dim"> Fade the author's untouched sentences</label><div class="essay" id="essay">`;
@@ -132,7 +136,7 @@ function essayView(){
     const t=esc(x.text).replace(/\[(\d+)\]/g,'<sup>[$1]</sup>');
     h+=`<span class="s ${x.source}${isEdited(x)?' edited':''}" data-n="${x.n}" tabindex="0">${t}</span> `;
   });
-  h+=`</p></div><div class="panel" id="panel" hidden></div><h3>Footnotes</h3><p class="note">Drafted by Claude, except passages marked "Author", which are the author's spoken words.</p><ol class="fn md">`+fns.map(l=>'<li>'+marked.parseInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  h+=`</p></div><div class="panel" id="panel" hidden></div><h3>Footnotes</h3><p class="note">Drafted by Claude, except passages marked "Author", which are the author's own words. Each footnote names the model that drafted it, except footnote 3, which Claude Opus 5.5 drafted in the revision session.</p><ol class="fn md">`+fns.map(l=>'<li>'+marked.parseInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
   return h;
 }
 function closePanel(){const pn=document.getElementById('panel'); if(pn) pn.hidden=true; document.querySelectorAll('.s.sel').forEach(s=>s.classList.remove('sel'));}
@@ -234,7 +238,7 @@ function route(){
   if((m=h.match(/^src\/(\d+)$/))) return showFile(D.locs[m[1]].file,m[1]);
   if((m=h.match(/^msg\/(\d+)\/(prompt|wrote|draft_prompt)$/))&&D.locs[m[1]].fable) return showFile(D.locs[m[1]].fable.file,m[1],m[2]);
   if((m=h.match(/^draft\/(\d+)$/))&&D.locs[m[1]].fable&&D.locs[m[1]].fable.in_draft) return showFile(D.locs[m[1]].fable.in_draft.file,m[1],'in_draft');
-  if((m=h.match(/^later\/(\d+)\/(\d+)\/(ask|did)$/))&&D.locs[m[1]].later) return showFile(D.locs[m[1]].later.file,m[1],m[3],+m[2]);
+  if((m=h.match(/^later\/(\d+)\/(\d+)\/(ask|did)$/))&&D.locs[m[1]].later) return showFile(D.locs[m[1]].later.changes[+m[2]].file,m[1],m[3],+m[2]);
   if(h.startsWith('file/')) return showFile(h.slice(5),null);
   if((m=h.match(/^essay\/(\d+)$/))){ pressNav('essay'); document.getElementById('main').innerHTML=essayView(); return select(m[1],true); }
   const v=views[h]?h:'essay'; pressNav(v);
@@ -242,7 +246,7 @@ function route(){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.view});
 addEventListener('hashchange',route);
-fetch('data.json').then(r=>r.json()).then(d=>{D=d; P=JSON.parse(D.final['provenance-draft-4.json']).sentences; route();})
+fetch('data.json').then(r=>r.json()).then(d=>{D=d; P=JSON.parse(D.final[D.prov]).sentences; route();})
   .catch(e=>{document.getElementById('main').innerHTML='<p>Could not load data.json: '+esc(e.message)+'</p>';});
 </script>
 </body>
