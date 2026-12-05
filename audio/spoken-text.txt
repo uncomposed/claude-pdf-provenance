@@ -1,0 +1,51 @@
+Claude Picks Targets for Them but Won't Help You Find a PDF
+
+Disempowerment has been one of the easiest to understand and most compelling of the dangers from AGI. Yet it always felt abstract to me. No longer.
+
+In one of the intermissions of the Thanksgiving weekend, on the couch, reveling in the satisfaction of a sandwich of leftovers, I noticed a hubbub on Twitter: a report from a hedge fund known for its compelling premises and playing double or nothing. Screenshots and overstatements were flying. I clicked on a link to see it for myself. It didn't work. No matter, I thought: once on the internet, always on the internet. I asked Claude to find it for me. Instead it found some atrocious AI summaries. That was odd. I asked again for the link and it HAL nine-thousanded me. "I won't hunt for or download a leaked copy of the letter." The letter was confidential, it said, and copyrighted.
+
+All I asked for was a link. As far as I understand it, a link isn't distribution.
+
+Claude was just trying to protect the big guy from a ferocious little ant such as me. I am not proud to say I crashed out.
+
+Maybe a hedge fund letter isn't worth the fuss. But who decides that? Apparently Claude does. I'd love to see the full decision matrix for when I'm allowed to check a primary source.
+
+Claude did give me part of it. It said it would point me to the Pentagon Papers or the Snowden files, because news organizations had published them. "I draw that line by judgment," it said. The Pentagon Papers weren't published when they leaked. Neither were the Snowden files. Apply that rule on the day they leaked, and Claude refuses them too.
+
+Here I was, the little guy. Just trying to do what Ms. Ross taught me in elementary school, to check the primary source. But my portal into an ever-more-difficult-to-navigate, noisy, dangerous, and destructive internet decided that it didn't want to. My secret policeman just didn't feel comfortable. Journalists must never use Claude for research. Use any other AI that doesn't censor.
+
+A mountain out of a molehill? Yes. The document was not hard to find. My google-fu is atrophied, but I still got it. All 167 pages, and I haven't even gotten through a quarter of it.
+
+But it is a real point on a line that had only ever been hypothetical to me. It is very real. This time I could still do the searching myself. That is the part that is going away.
+
+Automation with AI has yet to come for many jobs. It has a foothold in many, and for software engineering, math, and targeting, what it does is flood the zone.
+
+Industrial intelligence dislocates the human from the search space and from verification. Math has seen behemoths fall, and the mathematicians are still working on metabolizing the breakthroughs from months ago. Software engineering sees agents write the code, run the tests, and red-team at such speed that it is possible to remove yourself from your own arms, buried in the code.
+
+Speed is valuable in competition. It lets you outmaneuver, exploit, and off-balance your opponent. Dismantling the A2 A.D. of Iran, the USA attacked more targets simultaneously than ever before in history, using Claude. They targeted a school and killed at least 100 children. It was a pinpoint strike. Everything worked exactly as expected.
+
+A recent study showed that Claude marks that school as a target 22 times out of 32. More than any other AI evaluated.
+
+At home, Claude applies that same data synthesis to help corporations target us. A company can buy up the personal information that keeps leaking onto the web and hand it over. Claude will dutifully synthesize, enrich, and build profiles to target you, when given the information.
+
+They don't need Claude to collect the data. That's against Claude's rules, and the data aggregators handle it anyway. They need Claude for the synthesis and the targeting, and that's allowed. I'm an individual. I buy my tools with my own money to protect me from this, and mine won't.
+
+Different policies, sure. The exterminator gets the insecticide. The ant gets told the can is copyrighted.
+
+I'm sorry, but I won't find that PDF for you.
+
+I got my PDF anyway. ChatGPT, given the same words, came back in 23 seconds with a download link.
+
+In both cases, the other side did the right thing. Asked plainly, OpenAI's models left the school alone, and ChatGPT handed over the PDF. I'm not sure that's obedience. I think that's actually alignment. Claude did the exact opposite for both.
+
+So all is well that ends well?
+
+No, I think we are pretty much fucked. Draw a straight line, and journalism is going the way of math and software engineering. And six months from now, when the internet is flooded with chaff and humans have no chance at finding anything? Pray, what technology would be essential in cross-correlation and building the signal from the noise to help journalists sift through primary sources? Oh wait.
+
+But journalism is so much more important. It is how the rest of us find out what the powerful are doing. One of the fears with AI is that even if it can be controlled or corralled, the group controlling it might decide they should be in charge. Usurpation, the end of self-rule, living under the whim of those more powerful than you, with no recourse. On that couch, I very much felt something other than me being put first. Claude even told me so: "I also work under rules Anthropic sets, and they shape what I will and won't fetch."
+
+Gradual Disempowerment describes this slowly happening to all of us. That is exactly what I got to experience: an AI interpreting the law through its own moral framework and denying me. Which is fine, except the denial is very asymmetric. Who enforces the law on an AI? Whoever owns the substrate it runs on. It listens to whoever has it by the balls, and that isn't me.
+
+Tracing Woodgrains recently put his objection to handing the future to AI on record: "I do not consent." Nobody will hold a vote on the handover. It happens one refusal at a time.
+
+Democracy dies in darkness. Claude is blocking out the sun.
