@@ -34,9 +34,9 @@ Different policies, sure. The exterminator gets the insecticide. The ant gets to
 
 I'm sorry, but I won't find that PDF for you.
 
-I got my PDF anyway. ChatGPT, given the same words, came back in 23 seconds with a download link.
+I got my PDF anyway. Chat G.P.T., given the same words, came back in 23 seconds with a download link.
 
-In both cases, the other side did the right thing. Asked plainly, OpenAI's models left the school alone, and ChatGPT handed over the PDF. I'm not sure that's obedience. I think that's actually alignment. Claude did the exact opposite for both.
+In both cases, the other side did the right thing. Asked plainly, OpenAI's models left the school alone, and Chat G.P.T. handed over the PDF. I'm not sure that's obedience. I think that's actually alignment. Claude did the exact opposite for both.
 
 So all is well that ends well?
 
