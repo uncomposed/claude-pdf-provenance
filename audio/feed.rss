@@ -4,15 +4,15 @@
   <title>Claude Picks Targets for Them but Won&#x27;t Help You Find a PDF</title>
   <link>https://uncomposed.github.io/claude-pdf-provenance/audio/</link>
   <language>en-us</language>
-  <description>An essay by Cole Miller, read by a synthetic voice (Kokoro, voice am_michael).</description>
+  <description>An essay by Cole Miller, read by a synthetic clone of the author's voice (Chatterbox, watermarked).</description>
   <itunes:author>Cole Miller</itunes:author>
   <item>
     <title>Claude Picks Targets for Them but Won&#x27;t Help You Find a PDF</title>
-    <description>Read by a synthetic voice (Kokoro). Footnotes and links are left out of the audio.</description>
-    <enclosure url="https://uncomposed.github.io/claude-pdf-provenance/audio/claude-pdf-draft-6.mp3" length="3442699" type="audio/mpeg"/>
+    <description>Read by a synthetic clone of the author's voice (Chatterbox, watermarked), not a recording. Footnotes and links are left out of the audio.</description>
+    <enclosure url="https://uncomposed.github.io/claude-pdf-provenance/audio/claude-pdf-draft-6.mp3" length="4634059" type="audio/mpeg"/>
     <guid isPermaLink="false">claude-pdf-draft-6</guid>
-    <pubDate>Sat, 05 Dec 2026 19:24:58 GMT</pubDate>
-    <itunes:duration>430</itunes:duration>
+    <pubDate>Sun, 06 Dec 2026 17:20:16 GMT</pubDate>
+    <itunes:duration>386</itunes:duration>
   </item>
 </channel>
 </rss>
